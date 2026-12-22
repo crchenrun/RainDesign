@@ -1,0 +1,38 @@
+<section id="revision-lab">
+  <div class="line"><span class="meta">项目 05　/　图文改稿</span><button id="rev-export">导出改稿单 ↓</button></div>
+  <h2 id="rev-title"></h2>
+  <p id="rev-brief"></p>
+  <nav id="rev-steps" aria-label="改稿步骤"></nav>
+  <div class="rev-grid">
+    <div id="rev-board">
+      <div id="rev-figures" role="group" aria-label="切换正文图"></div>
+      <div id="rev-drafts"></div>
+      <details id="rev-edit">
+        <summary>动手改这张图</summary>
+        <div class="rev-tools">
+          <label>连接方式 <select id="rev-link"><option>无连线</option><option>向右箭头</option><option>总括线</option></select></label>
+          <label><input type="checkbox" id="rev-lines">恢复细节</label>
+          <label><input type="checkbox" id="rev-note">保留图注</label>
+        </div>
+        <div id="rev-preview"></div>
+        <p id="rev-diff" role="status"></p>
+        <button id="rev-instruction">复制我的改图指令</button>
+      </details>
+      <details id="rev-after"><summary>对照第三版修订稿</summary><div id="rev-final"></div></details>
+    </div>
+    <div>
+      <div class="line"><strong id="rev-output"></strong><small id="rev-count"></small></div>
+      <h3 id="rev-question"></h3>
+      <p id="rev-evidence" hidden></p>
+      <div id="rev-options" role="group" aria-labelledby="rev-question"></div>
+      <p id="rev-feedback" role="status"></p>
+      <label for="rev-answer" id="rev-task"></label>
+      <textarea id="rev-answer" rows="3" placeholder="图几、哪一版、什么位置？我会保留… 改动… 再检查…"></textarea>
+      <div class="line"><button id="rev-check">核对我的选择</button><button id="rev-next">下一步 →</button></div>
+      <p id="rev-result" role="status"></p>
+      <details id="rev-ask"><summary>这一步怎么问 AI</summary><p id="rev-prompt"></p><button id="rev-copy">复制题面与提示词</button></details>
+      <div id="rev-kit"></div>
+    </div>
+  </div>
+  <small>改编练习 · 图示由页面绘制。每张图的修改在各步骤间共用。仅核对选项，理由请按示例自查。离开前导出，页面不保存作答或调用模型。</small>
+</section>

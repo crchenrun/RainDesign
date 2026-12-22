@@ -1,0 +1,79 @@
+#filters select {width:auto;max-width:190px}
+#filters {gap:10px}
+#count {margin-right:8px}
+#samples {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+#examples {margin-top:16px}
+#examples>h2 {font-size:23px;margin:0}
+#examples>p,#preview p {font-size:14px;color:#58635b;line-height:1.8;margin:6px 0 22px}
+#examples a,#basis a,#prefill {color:#246444;text-decoration:underline;text-underline-offset:4px}
+#examples a {margin:0 4px}
+.note {text-align:left;display:block;width:100%;min-width:0;overflow-wrap:anywhere;padding:0;border-radius:12px;align-self:start}
+.plate {position:relative;aspect-ratio:1.92;display:grid;place-items:center;overflow:hidden;border-radius:12px;padding:3% 13%;background-color:#edf0ee}
+.plate.component img {position:absolute;width:240%;max-width:none;left:-120%;top:-9%;clip-path:inset(0 17.5% 0 58.8% round 4px)}
+.plate img {width:100%;border-radius:6px;box-shadow:0 4px 18px #1b323225;display:block}
+.note:hover .headline {text-decoration:underline;text-underline-offset:4px}
+.line,.headline,.summary {display:block;margin-top:8px}
+.line {font-size:13px;color:var(--muted);margin-top:15px}
+.line b {font-weight:550;color:#455049}
+.line .confirmed {color:#226448}
+.line .review,.outdated {color:#a14f1e}
+.headline {font-size:21px;line-height:1.35;letter-spacing:-.5px}
+.summary {font-size:14px;line-height:1.7;color:#545955;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.note .labels {margin-top:12px}
+.note .action {font-size:13px;color:#226448;font-weight:550}
+#sheet {width:min(1040px,96vw);overscroll-behavior:contain;overflow-wrap:anywhere}
+#sheet .dialog-header,#sheet .dialog-footer {position:sticky;z-index:1;background:#fff;align-items:center;flex-wrap:wrap}
+#sheet .dialog-header {top:0;border-bottom:1px solid var(--line)}
+#sheet .dialog-footer {bottom:0;padding-block:13px}
+#sheet .dialog-content {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;padding-top:22px}
+#basis {align-self:start;position:sticky;top:90px}
+#thumbs {display:flex;gap:7px;overflow:auto;scrollbar-width:thin;padding:3px 2px;margin:0 0 12px}
+#thumbs button {padding:0;flex:none;width:65px;border-radius:5px;overflow:hidden;opacity:.68}
+#thumbs img {width:100%;height:40px;object-fit:cover;display:block}
+#thumbs button[aria-pressed=true],#thumbs button:hover {opacity:1;outline:2px solid #344d3b;outline-offset:1px}
+#sheet .field {font-size:13px;margin-bottom:13px;min-width:0}
+#sheet :is(input,select,textarea) {font-size:14px;border-radius:8px;line-height:1.55;padding:8px 10px;max-width:100%;min-width:0}
+#sheet textarea {min-height:62px}
+#sheet .field-row {grid-template-columns:repeat(2,minmax(0,1fr))}
+#sheet p {line-height:1.75}
+#sheet #hint {font-size:12px;flex:1;min-width:130px}
+#warning {flex-basis:100%;margin:0}
+#remove {color:#9f443a;font-size:13px;padding:8px}
+#sheet :disabled {opacity:.5;cursor:default}
+#evidence {font-size:14px}
+#evidence p {color:#58635b;margin:9px 0;white-space:pre-wrap}
+#evidence .outdated {color:#964416}
+#evidence a {display:block;margin:12px 0}
+#enlarge {display:block;background:var(--paper);width:100%;padding:0;cursor:zoom-in;border-radius:10px;overflow:hidden}
+#enlarge img {width:100%;display:block;max-height:36vh;object-fit:contain}
+#zoom {width:min(1180px,97vw);max-width:97vw}
+#zoom button,#zoom img {display:block;width:100%;padding:0;cursor:zoom-out}
+#details h3 {margin:0 0 7px;color:var(--muted);font-size:13px;font-weight:500}
+#details p {margin:0 0 18px;font-size:15px;white-space:pre-wrap}
+#details .principle {font-size:19px;font-weight:550}
+#details .labels {margin-bottom:18px}
+#preview pre {max-height:45vh;overflow:auto;color:#343e37;background:var(--paper)}
+@media(max-height:770px) {#basis {position:static}}
+@media(max-width:960px) {#samples {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px) {
+  #sheet .dialog-content {grid-template-columns:minmax(0,1fr);gap:16px;padding:15px}
+  #basis {position:static}
+  #sheet .dialog-header,#sheet .dialog-footer {padding:12px 15px;gap:8px}
+  #sheet .dialog-header h2 {flex:1;font-size:17px}
+  #sheet #hint {flex:1 0 100%}
+  #sheet .field-row {gap:9px}
+  #sheet :is(input,select,textarea) {font-size:16px}
+  #filters select {max-width:40vw}
+  #filters {gap:7px}
+}
+@media(max-width:600px) {
+  #samples {grid-template-columns:minmax(0,1fr)}
+  #filters #count {order:2;margin:0 auto 0 0}
+  #export {order:3}
+  #filters::before {content:'';flex-basis:100%;order:1}
+  #filters select {flex:1;min-width:0}
+  .headline {font-size:19px}
+  #sheet .field-row {grid-template-columns:minmax(0,1fr);gap:0}
+  #examples {margin-top:5px}
+  #examples>h2 {font-size:19px}
+}

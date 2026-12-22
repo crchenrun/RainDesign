@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>RainDesign · 我的灵感库</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/gallery.css">
+  <link rel="stylesheet" href="/batch.css">
+  <link rel="stylesheet" href="/navigation.css">
+  <script src="/navigation.js" defer></script>
+  <script src="/inbox.js" defer></script>
+  <script src="/covers.js" defer></script>
+  <script src="/review.js" defer></script>
+  <script src="/backup-ui.js" defer></script>
+  <script src="/batch.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至资源列表</a>
+  <aside class="sidebar" id="sidebar">
+    <div class="masthead">
+      <a class="brand" href="/" aria-label="RainDesign 首页"><span class="brand-mark" aria-hidden="true"></span>RainDesign</a>
+      <button id="menu-toggle" aria-label="展开菜单" aria-expanded="false" aria-controls="side-content"><span data-icon="menu"></span></button>
+      <button id="rail-toggle" aria-label="收起侧栏" aria-expanded="true" aria-controls="side-content"><span data-icon="collapse"></span></button>
+    </div>
+    <div id="side-content" class="side-content">
+      <nav class="primary-nav" aria-label="我的收藏">
+        <button id="nav-all" class="nav-item active"><span data-icon="folder"></span>全部收藏<span class="count" id="total-count">0</span></button>
+        <button id="nav-favorites" class="nav-item"><span data-icon="star"></span>特别关注<span class="count" id="favorite-count">0</span></button>
+        <button id="nav-inbox" class="nav-item" hidden><span data-icon="inbox"></span>浏览器收件箱<span class="count" id="inbox-count">0</span></button>
+      </nav>
+      <details class="side-tools">
+        <summary>来源与管理</summary>
+        <div class="nav-label source-heading">资源来源</div>
+        <nav id="sources" class="source-nav" aria-label="来源筛选"></nav>
+        <div class="side-bottom">
+          <button id="side-import" class="nav-item"><span data-icon="import"></span>导入书签</button>
+          <button id="export-button" class="nav-item"><span data-icon="code"></span>导出与 AI 读取</button>
+          <button id="backup-button" class="nav-item" hidden><span data-icon="folder"></span>本机备份与恢复</button>
+        </div>
+      </details>
+      <div class="owner"><small>仅本机可见</small><span>© Rain</span></div>
+    </div>
+  </aside>
+  <main id="main" tabindex="-1">
+    <section class="workspace" aria-labelledby="page-title">
+      <h1 class="sr-only" id="page-title">灵感收藏</h1>
+      <div class="browse-bar">
+        <div class="category-track">
+          <button id="previous-categories" hidden aria-label="上一组分类"><span data-icon="previous"></span></button>
+          <nav id="categories" class="category-nav" aria-label="分类目录"></nav>
+          <button id="next-categories" hidden aria-label="下一组分类"><span data-icon="next"></span></button>
+        </div>
+        <div class="site-navigation">
+          <a id="nav-tasks" href="/tasks" aria-label="设计任务检索" hidden>任务检索</a>
+          <a id="nav-gallery" href="/gallery" aria-label="灵感画廊" hidden>画廊<span class="sr-only" id="gallery-count"></span></a>
+          <a id="nav-prompts" href="/prompts" aria-label="提示词画廊" hidden>提示词</a>
+          <a id="nav-motion" href="/motion" aria-label="动效示例" hidden>动效</a>
+          <a id="nav-cases" href="/cases" aria-label="设计案例库" hidden>案例</a>
+          <a id="nav-knowledge" href="/knowledge" aria-label="设计知识卡" hidden>知识卡</a>
+          <a id="nav-studies" href="/studies" aria-label="设计专题" hidden>专题</a>
+          <a id="nav-boards" href="/boards" aria-label="项目灵感板" hidden>灵感板</a>
+          <a id="nav-projects" href="/projects" hidden>任务工作台</a>
+        </div>
+        <div class="search-box"><label for="search" title="搜索资源 ( / )"><span data-icon="search"></span><span class="sr-only">搜索资源、标签、来源或目录</span></label><input id="search" data-boardui="search" type="search" autocomplete="off" placeholder="搜索标题、来源、目录"></div>
+        <button class="button secondary" id="show-filters" title="筛选" aria-label="筛选" aria-expanded="false" aria-controls="filters"><span data-icon="filter"></span></button>
+        <button id="import-button" class="button secondary"><span data-icon="import"></span>导入书签</button>
+        <button id="add-button" class="button primary" aria-label="新增资源"><span data-icon="plus"></span><span>新增资源</span></button>
+      </div>
+      <section class="inbox-banner" id="inbox-banner" hidden>
+        <div><h2 id="inbox-status">浏览器收件箱</h2><p id="inbox-banner-detail">正在检查待审清单…</p></div>
+        <button id="open-inbox" class="button secondary">按批次整理 ↗</button>
+        <details id="shelf-directory" hidden>
+          <summary id="shelf-summary">按用途浏览</summary>
+          <nav id="shelves" aria-label="按用途浏览全部网址组"></nav>
+          <p>每组只归入一类。根据标题、标签、域名和目录在本机推测，切换用途或主题会重置下方筛选。</p>
+        </details>
+        <label class="section-picker" hidden>细分主题<select id="shelf-section"></select></label>
+      </section>
+      <section class="direction-bar" id="inbox-directions" hidden>
+        <div class="directions" role="group" id="candidate-directions" aria-label="按参考方向找待审书签"></div>
+        <label><input type="checkbox" id="missing-shot">缺少原页配图</label>
+        <label><input type="checkbox" id="folder-hints">包含仅凭目录推测的方向</label>
+        <a href="/gallery" id="direction-gallery" target="_blank" rel="noopener">查看方向画廊 ↗</a>
+      </section>
+      <div class="filters" id="filters" hidden>
+        <label><span class="sr-only">单页预览</span><select id="preview-filter"><option value="">所有预览状态</option><option value="ready">可尝试截取内页</option><option value="saved">已保存页面截图</option></select></label>
+        <label hidden><span class="sr-only">分类依据</span><select id="evidence-filter"><option value="">全部分类依据</option><option value="manual">人工指定</option><option value="direct">标题、标签或域名</option><option value="folder">仅由目录推测</option><option value="mixed">多个方向待核对</option><option value="general">仅有设计线索</option></select></label>
+        <label><span data-icon="filter"></span><span class="sr-only">来源</span><select id="source-filter"><option value="">所有来源</option></select></label>
+        <label><span class="sr-only">标签</span><select id="tag-filter"><option value="">所有标签</option></select></label>
+        <label><span class="sr-only">目录范围</span><select id="folder-scope"><option value="current">当前目录</option><option value="original">原始收藏目录</option></select></label>
+        <label class="folder-filter"><span class="sr-only">目录层级筛选</span><select id="folder-filter"><option value="">所有目录</option></select></label>
+        <button id="clear-filters" class="text-button" hidden>清除筛选</button>
+      </div>
+      <p class="purpose" id="review-hint" hidden>这些资源已经入库，暂时无法判断用途。打开详情可修改分类。尚未导入的书签在<a href="/?view=inbox">浏览器收件箱</a>。</p>
+      <div class="collection-heading"><div><h2 id="collection-title">全部资源</h2><span id="result-count" role="status">正在加载…</span></div>
+        <select id="subcategories" aria-label="细分分类" hidden></select>
+        <label class="section-picker" id="library-topics" hidden><span class="sr-only">主题与标签</span><select id="library-topic"></select></label>
+      <div class="topic-bar" id="topic-bar" hidden>
+        <button id="browse-inbox" type="button" hidden>浏览待审收藏 ↗</button>
+        <nav id="topics" aria-label="设计细分类"></nav>
+        <button class="button secondary" id="with-cover" aria-pressed="false">仅看有图</button>
+      </div>
+        <div class="view-tools"><label class="sr-only" for="sort">资源排序</label><select id="sort"><option value="newest">最近收录</option><option value="title">标题排序</option></select><div class="view-switch" aria-label="显示方式"><button id="grid-view" aria-label="卡片视图" aria-pressed="true"><span data-icon="grid"></span></button><button id="list-view" aria-label="列表视图" aria-pressed="false"><span data-icon="list"></span></button></div></div></div>
+      <div id="page-error" class="error-panel" role="alert" hidden></div>
+      <button id="retry-load" class="button secondary" hidden>重新连接本机服务</button>
+      <div id="batch-bar" hidden>
+        <strong id="batch-count" role="status"></strong>
+        <button id="batch-visible">选中已显示</button><button id="batch-clear">清空</button>
+        <button id="batch-open" class="button primary">核对并整理</button>
+        <button id="batch-exit">退出</button>
+      </div>
+      <div id="resources" class="resource-grid" aria-busy="true"></div>
+      <div class="more-row"><button id="load-more" class="button secondary" hidden>加载更多</button></div>
+      <footer class="workspace-footer"><span>RainDesign · 仅本机可见</span><span>单页截图、手动配图、站点首页或离线示意</span></footer>
+    </section>
+  </main>
+  <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-title"></dialog>
+  <dialog id="editor-dialog" class="editor-dialog" aria-labelledby="editor-title"></dialog>
+  <dialog id="import-dialog" class="import-dialog" aria-labelledby="import-title"></dialog>
+  <dialog id="export-dialog" class="export-dialog" aria-labelledby="export-title"></dialog>
+  <dialog id="backup-dialog" class="import-dialog" aria-labelledby="backup-title"></dialog>
+  <dialog id="comparison-dialog" class="editor-dialog" aria-labelledby="comparison-title"></dialog>
+  <dialog id="inbox-dialog" class="import-dialog" aria-labelledby="inbox-title"></dialog>
+  <dialog id="group-dialog" class="editor-dialog" aria-labelledby="group-title"></dialog>
+  <dialog id="batch-dialog" aria-labelledby="batch-title">
+    <div class="dialog-header">
+      <div><h2 id="batch-title">批量整理</h2><p id="batch-summary"></p></div>
+      <button class="close-button" id="batch-close" aria-label="关闭整理"><span data-icon="close"></span></button>
+    </div>
+    <div class="batch-layout">
+      <section class="batch-queue" aria-label="待整理网址">
+        <div class="batch-progress"><span id="batch-progress" role="status"></span><progress id="batch-meter" aria-label="截图进度"></progress></div>
+        <div id="batch-list"></div>
+      </section>
+      <section id="batch-detail" aria-label="核对当前收藏"></section>
+    </div>
+    <div class="batch-controls">
+      <label class="check-label" id="batch-consent"><input id="batch-allow" type="checkbox"><span>我已核对勾选的网址均可公开访问，允许本机 Chrome 逐页访问并加载静态资源。</span></label>
+      <span id="batch-status"></span>
+      <a class="text-button" id="batch-gallery" href="/gallery" target="_blank" rel="noopener noreferrer" hidden>在画廊查看 ↗</a>
+      <button class="button secondary" id="batch-jump">下一张待审</button>
+      <button class="button primary" id="batch-start"></button>
+      <button class="button secondary" id="batch-pause">暂停</button>
+      <button class="button secondary" id="batch-stop">停止</button>
+      <button class="button secondary" id="batch-retry">重试失败项</button>
+      <button class="button secondary" id="batch-finish">完成</button>
+    </div>
+  </dialog>
+  <dialog id="cover-dialog" class="editor-dialog" aria-labelledby="cover-title"></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript>本应用需要启用 JavaScript。只读数据仍可通过 /api/resources 获取。</noscript>
+</body>
+</html>

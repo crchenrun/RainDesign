@@ -1,0 +1,54 @@
+#revision-lab{margin:48px 0;padding:32px 0 0;border-top:1px solid #dae2de;color:#17352d;font:15px/1.65 system-ui,"PingFang SC",sans-serif}
+#exercise #revision-lab{margin:0;padding:0;border:0}
+#revision-lab h2{font-size:clamp(24px,3vw,34px);line-height:1.3;letter-spacing:-.04em;margin:12px 0}
+#revision-lab h3{font-size:21px;line-height:1.5;margin:10px 0}
+#revision-lab p{margin:8px 0 16px;font-size:15px}
+#revision-lab .line{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:8px}
+#revision-lab button{background:white;border:1px solid #ccd8d4;border-radius:9px;padding:9px 12px;font:500 14px/1.5 system-ui;color:inherit;cursor:pointer}
+#revision-lab button:hover{border-color:#235e48}
+#revision-lab :is(#rev-check,#rev-export,[aria-current=step],#rev-figures [aria-pressed=true]){color:white;background:#194c3e;border-color:#194c3e}
+#rev-steps,#rev-figures{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:22px 0;scroll-margin-top:16px}
+#revision-lab :is(#rev-steps,#rev-figures) button{padding:9px 2px;font-size:13px}
+#revision-lab .rev-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(310px,1fr);gap:28px;align-items:start;margin-bottom:16px}
+#rev-board{padding:16px;background:#edf0ed;border-radius:14px}
+#rev-figures{grid-template-columns:repeat(3,1fr);margin:0}
+#revision-lab .rev-sheet{background:linear-gradient(120deg,#f7fbff,#d5eaff);color:#173e77;margin-top:12px;padding:16px 5%;border-radius:10px;border:1px solid #cadaef}
+#revision-lab .rev-v0{background:#fff7e9;color:#81421e;border-color:#ebd7be}
+.rev-sheet>div:first-child{display:flex;gap:14px;align-items:center;font-size:12px}
+.rev-sheet strong{font-size:18px}
+.rev-cells{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin:12px 0;text-align:center}
+.rev-cells.rev-flow{grid-template-columns:1fr 5% 1fr 5% 1fr;gap:0}
+.rev-cells i{font-size:18px;align-self:center;font-style:normal}
+.rev-cells>div{background:#ffffffa8;border-radius:8px;display:grid;justify-items:center;padding:8px 0;font-size:14px;position:relative}
+.rev-v0 .rev-cells>div{border:1px solid #d6ae85}
+.rev-cells b{font-size:16px}
+.rev-sheet svg{width:50px;padding:5px;border-radius:14px;fill:none;stroke:#1264c4;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;border:1px solid #fff;background:linear-gradient(145deg,#fff,#8fd7ff 65%,#9faef0);box-shadow:1px 6px 12px #3a72ac29;margin:3px 0 9px}
+:is(.rev-v2,.rev-v3) svg{width:21px;position:absolute;right:2%;top:0;padding:1px;border-radius:5px}
+.rev-parallel{position:relative;margin-top:26px}
+.rev-parallel:before{content:"";position:absolute;left:15%;right:15%;top:-14px;height:9px;border:solid #4877bc;border-width:1px 1px 0}
+.rev-parallel:after{content:"";position:absolute;top:-14px;left:50%;height:10px;border-left:1px solid #4877bc}
+#revision-lab small{font-size:13px;color:inherit;display:block}
+#revision-lab details{margin:12px 0 0;padding:8px 0;border:0;background:none}
+#revision-lab summary{cursor:pointer;font-weight:600}
+.rev-tools{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:10px 0 0;font-size:14px}
+.rev-tools select{padding:5px;border-radius:6px;background:white;color:inherit;border:1px solid #bbcec6;font:inherit}
+.rev-tools input{width:16px;height:16px;vertical-align:middle;margin:0 5px 0 0;accent-color:#194c3e}
+#revision-lab #rev-diff{font-size:14px;margin-bottom:8px}
+#rev-options{display:grid;gap:8px}
+#rev-options button{text-align:left}
+#rev-options button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #22654e;background:#e6f4ed;border-color:#22654e}
+#revision-lab :is(#rev-feedback,#rev-result):not(:empty){background:#ecf2ed;padding:10px;border-radius:8px;font-size:14px}
+#rev-task{font-weight:550;display:block}
+#rev-answer{display:block;width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #ccd8d4;color:inherit;background:white;font:inherit;margin:10px 0;resize:vertical}
+@media(max-width:980px){#revision-lab .rev-grid{grid-template-columns:100%;gap:16px}#rev-steps{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:660px){
+#rev-board{padding:8px}
+#revision-lab h2{text-wrap:balance}
+#revision-lab #rev-figures button{text-wrap:balance}
+#revision-lab .rev-sheet{padding:10px 2%}
+.rev-cells>div,#revision-lab :is(#rev-steps,#rev-figures) button,#revision-lab .rev-sheet small{font-size:12px}
+.rev-cells b,.rev-cells i{font-size:13px}
+.rev-sheet strong{font-size:16px}
+:is(.rev-v2,.rev-v3) svg{position:static;margin:0 0 2px}
+.rev-v1 svg{width:36px}
+}

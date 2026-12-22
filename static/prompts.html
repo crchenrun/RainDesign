@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>提示词画廊 · RainDesign</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/prompts.css">
+  <link rel="stylesheet" href="/navigation.css">
+  <script src="/navigation.js" defer></script>
+  <script src="/prompt-library.js" defer></script>
+  <script src="/prompts.js" defer></script>
+</head>
+<body class="showcase">
+  <header>
+    <a class="brand" href="/" aria-label="RainDesign 首页"><img src="/favicon.svg" alt="" width="23" height="23">RainDesign</a>
+    <div class="site-navigation"></div>
+  </header>
+  <div class="prompt-toolbar">
+    <h1><a href="/prompts" id="return-gallery">返回提示词库</a></h1>
+    <a class="back-to-guides" href="/learn?path=prompt">学写提示词 ↗</a>
+    <div id="controls" hidden>
+      <span id="count"></span>
+      <button id="prev" aria-label="上一个效果"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+      <button id="next" aria-label="下一个效果"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <p id="status" role="status">正在加载效果图…</p>
+  <main hidden>
+    <section aria-label="效果与提示词">
+      <figure>
+        <button id="enlarge" aria-label="放大效果图">
+          <img id="preview" alt="">
+          <svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+        </button>
+        <figcaption><span id="caption"></span><div><button id="copy-image">复制参考图</button><a id="save-image" download>保存参考图 ↓</a></div></figcaption>
+      </figure>
+      <article>
+        <h2 aria-live="polite"></h2>
+        <div class="prompt-editor" role="region" aria-label="提示词"></div>
+      </article>
+    </section>
+    <nav aria-label="切换效果"></nav>
+  </main>
+  <dialog aria-label="效果大图">
+    <button id="close" aria-label="关闭大图"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    <img alt="">
+  </dialog>
+</body>
+</html>

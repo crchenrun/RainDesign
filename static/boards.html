@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>项目灵感板 · RainDesign</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/gallery.css">
+  <link rel="stylesheet" href="/visuals.css">
+  <link rel="stylesheet" href="/boards.css">
+  <link rel="stylesheet" href="/navigation.css">
+  <script defer src="/navigation.js"></script>
+  <script defer src="/visual-common.js"></script>
+  <script defer src="/boards.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#references">跳至参考图</a>
+  <header>
+    <a class="brand" href="/"><span class="brand-mark">R</span>RainDesign</a>
+    <div class="site-navigation"><a href="/?collection=library">全部资源</a></div>
+    <span class="local">仅本机可见</span>
+  </header>
+  <main>
+    <div class="heading">
+      <h1>项目灵感板<span class="title-spark">.</span> <em>Moodboards</em></h1>
+      <div class="actions">
+        <select id="projects" aria-label="切换项目" hidden></select>
+        <button class="button secondary" id="new" disabled>＋ 新建项目</button>
+      </div>
+    </div>
+    <p class="purpose">把同一项目的参考图放在一起比较，记下要借鉴的细节，再导出给 AI。<a href="/cases">查看设计案例 →</a></p>
+    <div class="error-panel" id="error" role="alert" hidden></div>
+    <section id="welcome" hidden>
+      <div id="collage" aria-hidden="true"></div>
+      <h2>把分散的灵感放在一起看</h2>
+      <p>在画廊点选不同网站的截图，比较配色和布局，记下想试的设计。</p>
+      <a class="button primary" href="/gallery">去画廊选图 ↗</a>
+    </section>
+    <section id="editor" hidden aria-label="当前项目">
+      <div class="brief">
+        <label>项目名称<input id="name" maxlength="80" required></label>
+        <label>项目目标<textarea id="goal" rows="2" maxlength="1000" placeholder="为谁设计？希望解决什么问题？"></textarea></label>
+        <label>设计思路<textarea id="notes" rows="2" maxlength="5000" placeholder="哪些元素可以组合？哪些做法需要避免？"></textarea></label>
+      </div>
+      <div id="bar">
+        <strong id="count"></strong>
+        <a id="collect" class="button secondary">＋ 选图</a>
+        <button id="compare" class="button secondary" disabled>并排对比</button>
+        <span role="status" id="status"></span>
+        <button id="save" class="button primary" disabled>保存修改</button>
+        <button id="export" class="button secondary">AI 参考包 ↓</button>
+      </div>
+      <section id="references" tabindex="-1" aria-label="参考图片"></section>
+      <p id="none" hidden>还没有参考图。点击「选图」，用画廊卡片上的 ＋ 加入这个项目。</p>
+      <footer>
+        <span>勾选 2–4 张进行对比。调整顺序和借鉴点后，请保存修改。移除只影响当前项目。</span>
+        <button id="delete">删除灵感板</button>
+      </footer>
+    </section>
+  </main>
+  <dialog id="create" aria-labelledby="create-title">
+    <form>
+      <div class="dialog-header"><h2 id="create-title">新建项目</h2><button type="button" class="close-button" aria-label="关闭">×</button></div>
+      <div class="dialog-content">
+        <label class="field">项目名称<input id="new-name" maxlength="80" required autofocus placeholder="例如，品牌官网改版"></label>
+        <div id="create-error" role="alert" class="error-panel" hidden></div>
+        <button class="button primary">创建灵感板</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="spread" aria-labelledby="spread-title">
+    <div class="dialog-header"><h2 id="spread-title">并排对比</h2><button class="close-button" aria-label="关闭对比">×</button></div>
+    <div id="pair" tabindex="0" aria-label="对比图列表，可用左右方向键横向滚动"></div>
+    <div class="dialog-footer"><p>窄屏可左右滑动。笔记同步到项目草稿。</p><button class="button primary" id="done">返回灵感板</button></div>
+  </dialog>
+  <dialog id="package" aria-labelledby="package-title">
+    <div class="dialog-header"><h2 id="package-title">预览 AI 参考包</h2><button class="close-button" aria-label="关闭预览">×</button></div>
+    <div class="dialog-content">
+      <p>项目名、目标和思路始终包含。默认只带正式库匹配项。标题、笔记与截图可能含私人信息，请核对后再使用。仅下载到本机。</p>
+      <label class="check-label"><input type="checkbox" id="unlisted">包含未入库的图和失效图片的备注</label>
+      <label class="check-label"><input type="checkbox" id="urls">包含原始网址（含参数）</label>
+      <label class="check-label"><input type="checkbox" id="pictures">打包可用截图（ZIP，含 project.json）</label>
+      <p id="summary" role="status"></p>
+      <div id="export-images" hidden></div>
+      <pre id="manifest" tabindex="0" aria-label="完整 JSON 预览"></pre>
+      <div class="error-panel" id="export-error" role="alert" hidden></div>
+      <button class="button primary" id="download" disabled>下载 JSON</button>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

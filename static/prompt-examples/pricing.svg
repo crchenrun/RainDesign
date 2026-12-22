@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" fill="#162f27" font-size="20">
+<rect width="1200" height="800" fill="#f7f8f4"/>
+<path d="M45 50q12-44 26-17T95 29" stroke="#226655" stroke-width="9" fill="none"/>
+<text x="111" y="52" font-size="26" font-weight="700" >Flowbase</text><text x="835" y="51" font-size="17" font-weight="500" >功能　　  客户故事　　  定价　　  登录</text>
+<text x="600" y="148" font-size="46" font-weight="650" text-anchor="middle">为你的团队选择合适的方案</text>
+<rect x="435" y="188" width="330" height="55" fill="#e8ebe4" rx="28" />
+<rect x="539" y="192" width="222" height="47" fill="#fff" rx="24" />
+<text x="469" y="222" font-size="18" font-weight="500" >月付</text><text x="567" y="222" font-size="18" font-weight="600" >年付</text><text x="623" y="222" font-size="17" font-weight="600" fill="#197056" >节省 20%</text>
+<g transform="translate(68 284)">
+<rect x="0" y="0" width="338" height="420" fill="#fafbf7" rx="19" stroke="#dbded7" stroke-width="1.5"/>
+<text x="28" y="57" font-size="26" font-weight="650" >个人版</text>
+
+<text x="27" y="134" font-size="55" font-weight="600" >¥0</text>
+<text x="112" y="132" font-size="17" font-weight="400" fill="#606b66" >/ 人 / 月</text>
+<rect x="27" y="170" width="282" height="55" fill="#edf0ea" rx="10" />
+<text x="168" y="205" font-size="19" font-weight="600" fill="#1d392f" text-anchor="middle">免费使用</text>
+<text x="32" y="270" font-size="18" font-weight="500" >·　3 个个人项目</text><text x="32" y="309" font-size="18" font-weight="500" >·　1 GB 文件空间</text><text x="32" y="348" font-size="18" font-weight="500" >·　基础模板</text>
+</g>
+<g transform="translate(432 284)">
+<rect x="0" y="0" width="338" height="420" fill="#fff" rx="19" stroke="#195242" stroke-width="3"/>
+<text x="28" y="57" font-size="26" font-weight="650" >团队版</text>
+<rect x="209" y="29" width="97" height="36" fill="#e2f6d9" rx="18" /><text x="225" y="53" font-size="16" font-weight="600" fill="#215d40" >推荐方案</text>
+<text x="27" y="134" font-size="55" font-weight="600" >¥39</text>
+<text x="151" y="132" font-size="17" font-weight="400" fill="#606b66" >/ 人 / 月</text>
+<rect x="27" y="170" width="282" height="55" fill="#194e3e" rx="10" />
+<text x="168" y="205" font-size="19" font-weight="600" fill="white" text-anchor="middle">试用 14 天</text>
+<text x="32" y="270" font-size="18" font-weight="500" >·　不限项目和成员</text><text x="32" y="309" font-size="18" font-weight="500" >·　100 GB 共享空间</text><text x="32" y="348" font-size="18" font-weight="500" >·　团队实时协作</text><text x="32" y="387" font-size="18" font-weight="500" >·　180 天历史版本</text>
+</g>
+<g transform="translate(796 284)">
+<rect x="0" y="0" width="338" height="420" fill="#fafbf7" rx="19" stroke="#dbded7" stroke-width="1.5"/>
+<text x="28" y="57" font-size="26" font-weight="650" >企业版</text>
+
+<text x="27" y="134" font-size="55" font-weight="600" >¥99</text>
+<text x="151" y="132" font-size="17" font-weight="400" fill="#606b66" >/ 人 / 月</text>
+<rect x="27" y="170" width="282" height="55" fill="#edf0ea" rx="10" />
+<text x="168" y="205" font-size="19" font-weight="600" fill="#1d392f" text-anchor="middle">联系销售</text>
+<text x="32" y="270" font-size="18" font-weight="500" >·　企业单点登录</text><text x="32" y="309" font-size="18" font-weight="500" >·　1 TB 共享空间</text><text x="32" y="348" font-size="18" font-weight="500" >·　精细权限管理</text><text x="32" y="387" font-size="18" font-weight="500" >·　专属客户支持</text>
+</g>
+<text x="600" y="762" font-size="19" font-weight="550" text-anchor="middle">比较全部功能　↓</text>
+</svg>

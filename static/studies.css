@@ -1,0 +1,110 @@
+#switcher,#steps,.ref-head,.panel-title {display:flex;align-items:center;gap:8px}
+#switcher {background:var(--paper);padding:4px;border-radius:14px}
+#switcher button,#steps button {font-size:13px;padding:10px 16px;border-radius:10px}
+#switcher [aria-pressed=true] {background:white;box-shadow:0 1px 5px #2548391c;color:var(--accent);font-weight:600}
+.lesson {display:grid;grid-template-columns:1fr 1.2fr;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.brief {padding:clamp(24px,3vw,48px);align-self:center}
+.eyebrow {font-size:13px;color:var(--accent);letter-spacing:1px;font-weight:600;margin:0 0 12px}
+.brief h2 {font-size:clamp(22px,2vw,32px);letter-spacing:-.6px;line-height:1.45}
+#steps {margin:25px 0;gap:6px;flex-wrap:wrap}
+#steps button {background:var(--paper);font-weight:500;padding-inline:12px}
+#steps button[aria-pressed=true] {background:#184d38;color:white}
+.brief h3 {font-size:17px}
+#advice,article p,#check,#detail p {font-size:14px;line-height:1.85;color:#546259;margin:8px 0 19px}
+#browse,#saved a {color:var(--accent);font-size:13px;font-weight:550}
+#stage {display:grid;place-items:center;position:relative;isolation:isolate;min-height:398px;padding:43px 26px 29px;background:linear-gradient(115deg,#e3efe4,#bedbce)}
+#stage:before {position:absolute;content:'';inset:0;background:radial-gradient(#19372f1a .8px,transparent .9px) 0 0 / 14px 14px;z-index:-1}
+#stage.assistant {background:linear-gradient(135deg,#ece7ff,#d4dffb)}
+#stage.membership {background:linear-gradient(120deg,#f3e9d1,#f1d5c4)}
+.stamp {position:absolute;left:20px;top:14px;font-size:11px;color:#434f45}
+#mock {width:min(100%,450px);min-width:0}
+.panel {border-radius:15px;background:white;padding:21px;box-shadow:0 12px 32px #132a2021;color:#22372b;font-size:13px}
+.panel-title {justify-content:space-between;margin-bottom:14px;font-size:16px}
+.panel small,.panel p {color:#57665e;font-size:12px;line-height:1.65}
+.panel p {margin:10px 0 6px}
+.panel h3 {font-size:15px;margin-top:14px}
+.panel svg {width:100%;max-height:145px;font:11px sans-serif;text-anchor:middle;fill:#495850}
+.metrics {display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:7px;font-size:12px}
+.metrics span {background:#f4f6f3;border-radius:8px;padding:10px}
+.metrics b {display:block;font-size:20px;margin-top:4px}
+.metrics span:last-child {color:#a5401e;background:#fff1e9}
+.metrics em {font-size:10px;font-style:normal}
+.panel button {padding:10px 14px;display:block;border-radius:8px;margin:12px 0 0 auto}
+.continue,.recover {background:#16513a;color:white;font-size:13px}
+.demo-controls {display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.panel .interrupt,.panel .back {margin:10px 0 0;padding:8px 0;text-decoration:underline;text-underline-offset:3px}
+.panel button:hover {filter:brightness(1.12)}
+.panel table {width:100%;text-align:left;border-collapse:collapse}
+.panel :is(td,th) {padding:10px;border-bottom:1px solid var(--line)}
+.assistant .prompt {background:#eeeafd;border-radius:14px 14px 2px 14px;padding:13px 18px;margin:20px 0 25px auto;width:86%;color:#493775;font-size:14px}
+.assistant :is(.continue,.recover) {background:#6850ad}
+.assistant ol {padding-left:20px;line-height:1.85}
+.membership .panel {max-width:260px;margin:auto;padding:19px;border-radius:24px}
+.pass {background:linear-gradient(115deg,#382f29,#675243);padding:16px;border-radius:12px}
+.pass small {color:#f5d8aa}
+.pass strong {display:block;color:#fff5da;font-size:20px;margin-top:6px}
+.membership .continue {background:#422e22;width:100%}
+.ref-head {margin:25px 0 15px;gap:16px}
+.ref-head h2 {font-size:20px;margin-right:auto}
+.ref-head small {font-size:12px;color:var(--muted);font-weight:400;margin-left:6px}
+#examples {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+article {display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:18px;border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}
+article:has([aria-pressed=true]) {border-color:#3e8562;box-shadow:0 0 0 1px #3e8562}
+.picture,.missing {display:grid;place-items:center;background:var(--paper);border-radius:9px;overflow:hidden;min-height:135px;padding:0}
+.picture img {width:100%;height:auto}
+.picture {cursor:zoom-in;box-shadow:0 0 0 1px var(--line)}
+.picture:hover {box-shadow:0 0 0 2px var(--accent)}
+article h3 {font-size:16px;margin-top:6px}
+article small,.missing {font-size:12px;color:var(--muted)}
+article p {font-size:13px;margin:5px 0;line-height:1.65}
+.pick-ref {font-size:13px;color:var(--accent);padding:8px 10px;border-radius:9px;background:var(--tint)}
+.pick-ref[aria-pressed=true] {color:white;background:var(--accent)}
+#check {margin:20px 0 35px;font-size:13px}
+#saved {position:sticky;width:fit-content;bottom:18px;padding:13px 18px;box-shadow:0 4px 24px #19281d26;border-radius:14px;background:white;margin:15px auto;font-size:13px}
+#detail {width:min(900px,94vw)}
+#original {width:100%;max-height:54dvh;object-fit:contain}
+#review {width:min(680px,94vw)}
+#review .dialog-footer {position:sticky;bottom:0;background:var(--paper)}
+#chosen>div {display:grid;grid-template-columns:100px minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding:13px 0;font-size:13px}
+#chosen label {display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+#chosen img {width:100%;border-radius:8px}
+#chosen textarea {width:100%;display:block;margin-top:6px;resize:vertical}
+#chosen small {color:var(--accent)}
+@media(max-width:1080px) {
+  #examples {gap:12px}
+  article {grid-template-columns:1fr;align-content:start}
+  .heading {flex-wrap:wrap}
+  .lesson {grid-template-columns:1fr 1fr}
+  #steps button {padding-inline:8px;font-size:12px}
+}
+@media(max-width:800px) {
+  .lesson {grid-template-columns:1fr}
+  #stage {min-height:0;padding:38px 15px 16px}
+  #switcher {width:100%;margin-bottom:10px}
+  #switcher button {flex:1;padding:10px 3px;font-size:12px}
+  .brief {padding:20px}
+  #steps {gap:4px;margin:16px 0}
+  #steps button {padding:10px 5px;flex:auto}
+  .ref-head {gap:8px;flex-wrap:wrap}
+  .ref-head button {font-size:12px;padding:8px}
+}
+@media(max-width:590px) {
+  #examples {grid-template-columns:minmax(0,1fr)}
+  .panel {padding:13px}
+  .metrics span {padding:6px}
+  .metrics b {font-size:16px}
+  .ref-head h2 {width:100%;font-size:18px}
+  #chosen>div {grid-template-columns:64px minmax(0,1fr)}
+  #review .dialog-content {padding:14px}
+  #review .dialog-footer {padding:10px 15px}
+  #review .dialog-footer button {flex-shrink:0}
+  #saved {line-height:1.8}
+}
+@media(max-width:385px) {
+  #switcher button {line-height:1.45}
+  .brief {padding:14px}
+  #steps button {font-size:11px;padding:9px 2px}
+  #stage {padding-inline:8px}
+  .panel-title {font-size:14px}
+  .panel-title small {font-size:10px}
+}

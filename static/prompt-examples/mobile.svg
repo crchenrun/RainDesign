@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" fill="#26372d" font-size="20">
+<rect width="1200" height="800" fill="#e2e7d8"/>
+<defs><radialGradient id="coffee"><stop stop-color="#e6a267"/><stop offset=".78" stop-color="#b45223"/><stop offset=".95" stop-color="#da9149"/><stop offset="1" stop-color="#7d3513"/></radialGradient>
+<g id="cup"><ellipse cx="6" cy="9" rx="75" ry="75" fill="#000" opacity=".17"/><circle r="74" fill="#f8ede0"/><rect x="50" y="-10" rx="8" width="36" height="20" fill="#fffaf3"/><circle r="59" fill="#fff"/><circle r="52" fill="url(#coffee)"/>
+<path fill="#fff5da" d="M0 33C-64-5-28-45-6-23Q-41-29-22 1Q-4 20 0 33M2 33C54-2 36-37 7-25Q39-25 18 6Z M0 16C-35-6-12-25 0-14 13-27 34-6 0 16Z"/></g>
+<filter id="paper"><feTurbulence baseFrequency=".63" numOctaves="3" stitchTiles="stitch" type="fractalNoise"/><feColorMatrix type="saturate" values="0"/></filter></defs>
+<path fill="#d2d8c3" d="M0 0H1200V155Q656 617 0 640Z"/>
+<rect width="1200" height="800" filter="url(#paper)" opacity=".13"/>
+<g transform="translate(245 76)">
+<rect x="5" y="15" width="311" height="645" fill="#a2a9a8" rx="52" /><rect x="0" y="0" width="311" height="645" fill="#161719" rx="48" />
+<rect x="9" y="9" width="293" height="627" fill="#fffefb" rx="41" />
+<rect x="110" y="19" width="92" height="26" fill="#121212" rx="17" />
+<text x="36" y="38" font-size="14" font-weight="650" >9:41</text><text x="227" y="37" font-size="13" font-weight="600" >▴  ◔  ▰</text>
+<text x="29" y="105" font-size="26" font-weight="700" >早上好，安安</text><text x="30" y="136" font-size="15" font-weight="400" fill="#786c5d" >今天想喝点什么？</text>
+<rect x="27" y="160" width="257" height="245" fill="#38594b" rx="20" />
+<use href="#cup" transform="translate(164 253) rotate(-18) scale(1.1)"/>
+<text x="46" y="358" font-size="21" font-weight="600" fill="#ffeccb" >海盐燕麦拿铁</text><text x="46" y="383" font-size="14" font-weight="400" fill="white" >5 分钟   /   新手友好</text>
+<text x="30" y="449" font-size="18" font-weight="650" >最近制作</text>
+<rect x="29" y="466" width="66" height="66" fill="#f8debc" rx="16" /><use href="#cup" transform="translate(60 500) scale(.36)"/>
+<text x="112" y="493" font-size="15" font-weight="600" >榛果卡布奇诺</text><text x="112" y="518" font-size="13" font-weight="400" fill="#666" >昨天  08:25</text>
+<path d="M26 555H286" stroke="#ddd"/>
+<text x="40" y="589" font-size="24" font-weight="500" fill="#233f32" >⌂</text><text x="37" y="611" font-size="12" font-weight="500" fill="#233f32" >首页</text>
+<text x="105" y="589" font-size="24" font-weight="500" fill="#888" >◎</text><text x="102" y="611" font-size="12" font-weight="500" fill="#777" >发现</text>
+<text x="170" y="589" font-size="24" font-weight="500" fill="#888" >♡</text><text x="167" y="611" font-size="12" font-weight="500" fill="#777" >收藏</text>
+<text x="235" y="589" font-size="24" font-weight="500" fill="#888" >◉</text><text x="232" y="611" font-size="12" font-weight="500" fill="#777" >我的</text>
+<rect x="104" y="622" width="104" height="5" fill="#161719" rx="4" /></g><g transform="translate(643 76)">
+<rect x="5" y="15" width="311" height="645" fill="#a2a9a8" rx="52" /><rect x="0" y="0" width="311" height="645" fill="#161719" rx="48" />
+<rect x="9" y="9" width="293" height="627" fill="#fffefb" rx="41" />
+<rect x="110" y="19" width="92" height="26" fill="#121212" rx="17" />
+<text x="36" y="38" font-size="14" font-weight="650" >9:41</text><text x="227" y="37" font-size="13" font-weight="600" >▴  ◔  ▰</text>
+<text x="31" y="88" font-size="21" font-weight="600" >‹　　  配方详情　　　　  ♡</text>
+<rect x="27" y="110" width="257" height="231" fill="#ebc78f" rx="20" /><use href="#cup" transform="translate(144 226) scale(1.27)"/>
+<text x="30" y="387" font-size="25" font-weight="700" >海盐燕麦拿铁</text><text x="32" y="422" font-size="15" font-weight="500" fill="#836444" >5 分钟　　  简单　　  热饮</text>
+<text x="32" y="469" font-size="17" font-weight="650" >需要准备</text>
+<text x="32" y="504" font-size="13" font-weight="500" >浓缩咖啡　 36 g　　 燕麦奶　 150 ml</text><text x="32" y="532" font-size="13" font-weight="500" >海盐　　　  1 g　　  蜂蜜　　   5 g</text>
+<rect x="28" y="558" width="254" height="51" fill="#2f493a" rx="26" /><text x="115" y="591" font-size="18" font-weight="600" fill="white" >开始制作</text>
+<rect x="104" y="622" width="104" height="5" fill="#161719" rx="4" /></g>
+</svg>

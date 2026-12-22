@@ -1,0 +1,78 @@
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {margin:0 auto;padding:0 clamp(20px,4vw,72px) 32px;max-width:1640px;color:#18181a;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+a {text-decoration:none;color:inherit}
+button {font:inherit;color:inherit;background:transparent;border:0;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible {outline:3px solid #317eec;outline-offset:3px}
+svg {display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.prompt-toolbar {padding:16px 0}
+header,.brand,#controls,.prompt-toolbar {display:flex;align-items:center}
+header {min-height:76px;border-bottom:1px solid #ededee}
+.brand {gap:8px;font-weight:650;letter-spacing:-.65px;font-size:18px}
+.back-to-guides {margin-left:20px;font-size:13px;color:#65666b}
+.back-to-guides:hover {color:#161616;text-decoration:underline}
+h1 {font-size:16px;line-height:20px;font-weight:550;margin:0}
+#controls {margin-left:auto;gap:8px}
+#count {color:#666;font-variant-numeric:tabular-nums;font-size:14px;margin-right:10px}
+#controls button, #close {display:grid;place-items:center;border:1px solid #dedede;border-radius:50%;width:36px;height:36px;background:white}
+#controls button:hover,#close:hover {background:#eee}
+#status {text-align:center;color:#666;padding:18vh 0}
+section {display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,30vw,440px);gap:clamp(28px,3.4vw,64px);align-items:center}
+figure {margin:0;min-width:0;position:relative}
+#enlarge {display:block;cursor:zoom-in;position:relative;width:100%;border-radius:15px;overflow:hidden;background:#f4f5f6;aspect-ratio:1.5}
+#preview,main nav img {display:block;width:100%;height:100%;object-fit:contain}
+#enlarge::after,main nav button::after {content:"";position:absolute;inset:0;border:1px solid #00000012;border-radius:inherit;pointer-events:none}
+#enlarge svg {position:absolute;bottom:14px;right:14px;background:#fffe;box-shadow:0 1px 5px #0002;width:36px;height:36px;padding:9px;border-radius:50%}
+figcaption,figcaption div {display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px 14px;align-items:center;font-size:12px}
+figcaption {padding-top:10px}
+figcaption div {color:#eee}
+figcaption :is(a,button):hover {text-decoration:underline}
+article {min-width:0}
+h2 {font-size:clamp(24px,2.1vw,33px);letter-spacing:-.5px;line-height:1.3;margin:0 0 16px;overflow-wrap:anywhere}
+main nav {display:flex;gap:clamp(10px,1.2vw,22px);margin:22px -5px 0;overflow-x:auto;padding:6px 5px 14px;scroll-snap-type:x proximity}
+main nav button {position:relative;min-width:114px;flex:1 0 0;scroll-snap-align:center}
+main nav img {height:auto;aspect-ratio:1.5;border-radius:9px;background:#f5f5f5}
+main nav button::after {bottom:auto;aspect-ratio:1.5;border-radius:9px}
+main nav span {display:block;font-size:13px;color:#666;margin-top:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main nav button:hover span,main nav [aria-current] span {color:#121212;font-weight:600}
+main nav [aria-current] img {outline:2px solid #171719;outline-offset:3px}
+dialog {border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh;overflow:auto;border-radius:10px}
+dialog::backdrop {background:#101013db}
+dialog img {display:block;width:min(95vw,141vh);cursor:zoom-out}
+#close {position:fixed;right:16px;top:16px;z-index:1;box-shadow:0 1px 5px #0002}
+body:has(dialog[open]) {overflow:hidden}
+@media(max-width:950px) {
+  body {max-width:760px}
+  header {min-height:62px}
+  section {display:contents}
+  main {display:flex;flex-direction:column}
+  main nav {order:1;margin-top:10px;gap:12px;padding-bottom:7px}
+  main nav button {min-width:88px}
+  main nav span {font-size:12px;margin-top:6px}
+  article {order:2;margin-top:18px}
+  h2 {font-size:22px;margin-bottom:12px}
+  dialog img {width:max(95vw,860px)}
+}
+@media(max-width:550px) {
+  .back-to-guides {display:none}
+  body {padding:0 16px 24px}
+  .brand {font-size:17px}
+  h1 {font-size:15px}
+  #count {margin-right:2px;font-size:12px}
+  #controls {gap:6px}
+  #enlarge {border-radius:10px}
+  #enlarge svg {width:30px;height:30px;bottom:8px;right:8px;padding:6px}
+  main nav button {min-width:78px}
+}
+
+:root {color-scheme:dark;background:#101011}
+body {color:#f8f8f8}
+header,h1 {border-color:#38383d}
+.brand img {filter:invert(1)}
+#controls button,#close {background:#252528;border-color:#424247}
+#controls button:hover,#close:hover {background:#39393c}
+#enlarge,main nav img {background:#1e1e20}
+#enlarge svg {color:#151515}
+#count,#status,.back-to-guides,figcaption,main nav span {color:#adadb4}
+main nav [aria-current] img {outline-color:white}
+#return-gallery::before {content:"‹ ";color:#adadb4}

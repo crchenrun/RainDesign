@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>设计案例库 · RainDesign</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/gallery.css">
+  <link rel="stylesheet" href="/visuals.css">
+  <link rel="stylesheet" href="/cases.css">
+  <link rel="stylesheet" href="/navigation.css">
+  <script defer src="/navigation.js"></script>
+  <script defer src="/visual-common.js"></script>
+  <script defer src="/cases.js"></script>
+</head>
+<body>
+  <a href="#cards" class="skip-link">跳至案例</a>
+  <header>
+    <a class="brand" href="/"><span class="brand-mark">R</span>RainDesign</a>
+    <div class="site-navigation"><a href="/?collection=library">全部资源</a></div>
+    <span class="local">仅本机可见</span>
+  </header>
+  <main>
+    <div class="heading">
+      <h1>设计案例库<span class="title-spark">.</span> <em>Case Library</em></h1>
+      <a class="button primary" href="/studies?new=1" id="add">＋ 新建专题</a>
+      <form id="search" class="search-box" role="search">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0"/></svg>
+        <input type="search" id="query" maxlength="160" autocomplete="off" placeholder="搜索案例、步骤或借鉴点" aria-label="搜索案例、步骤或借鉴点">
+        <kbd>/</kbd>
+      </form>
+    </div>
+    <p class="purpose">按设计问题查找内置案例、个人专题和项目灵感板。打开案例可查看原来的步骤或选图。</p>
+    <div id="types" class="tabs" role="group" aria-label="案例来源"></div>
+    <div id="filters">
+      <select id="direction" aria-label="设计方向"></select>
+      <select id="scene" aria-label="设计场景"></select>
+      <select id="pattern" aria-label="交互模式"></select>
+      <button id="reset" hidden>清空筛选</button>
+      <span id="count" role="status">正在读取本机案例…</span>
+      <div class="modes" role="group" aria-label="排列方式">
+        <button data-mode="grid" aria-pressed="true" aria-label="卡片视图" title="卡片视图"><svg viewBox="0 0 20 20"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg></button>
+        <button data-mode="list" aria-pressed="false" aria-label="列表视图" title="列表视图"><svg viewBox="0 0 20 20"><path d="M2 3h16M2 10h16M2 17h16"/></svg></button>
+      </div>
+    </div>
+    <div id="error" class="error-panel" role="alert" hidden></div>
+    <section id="cards" aria-label="案例列表" aria-busy="true" tabindex="-1"></section>
+    <div class="empty-state" id="empty" hidden>
+      <h2></h2><p></p>
+      <button class="button secondary" id="clear">查看全部案例</button>
+      <a class="button primary" id="create"></a>
+    </div>
+    <button id="more" class="button secondary" hidden>加载更多</button>
+  </main>
+  <dialog id="overview" aria-labelledby="case-title">
+    <div class="dialog-header">
+      <div><div class="byline" id="origin"></div><h2 id="case-title"></h2></div>
+      <button class="close-button" aria-label="关闭案例预览" id="close">×</button>
+    </div>
+    <div class="dialog-content">
+      <div id="hero"></div><p id="brief"></p>
+      <div id="facets"></div>
+      <div id="outline"></div>
+      <section id="related">
+        <h3>相关案例</h3>
+        <div id="suggested" aria-live="polite"></div>
+      </section>
+    </div>
+    <div class="dialog-footer">
+      <button id="back" class="text-button" hidden>← 返回上一条</button>
+      <a class="button secondary" id="extract">提炼知识卡</a>
+      <a class="button primary" id="open"></a>
+    </div>
+  </dialog>
+</body>
+</html>

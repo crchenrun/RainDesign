@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>每日精选 · RainDesign</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/gallery.css">
+  <link rel="stylesheet" href="/navigation.css">
+  <link rel="stylesheet" href="/discover.css">
+  <link rel="stylesheet" href="/insights.css">
+  <link rel="stylesheet" href="/dashboard.css">
+  <link rel="stylesheet" href="/garden.css">
+  <link rel="stylesheet" href="/page-studies.css">
+  <link rel="stylesheet" href="/practice/judgment.css">
+  <script defer src="/practice/judgment.js"></script>
+  <script defer src="/navigation.js"></script>
+  <script defer src="/practice/visual.js"></script>
+  <script defer src="/lesson-guide.js"></script>
+  <script defer src="/guide.js"></script>
+  <script defer src="/motion-library.js"></script>
+  <script defer src="/prompt-library.js"></script>
+  <script defer src="/practice-path.js"></script>
+  <script defer src="/dashboard.js"></script>
+  <script defer src="/garden.js"></script>
+  <script defer src="/page-studies.js"></script>
+  <script defer src="/visual-studies.js"></script>
+  <script defer src="/insights.js"></script>
+  <script defer src="/discover.js"></script>
+</head>
+<body class="library-layout">
+  <div id="main">
+    <div class="workspace">
+      <header class="library-header">
+        <div class="site-navigation"></div>
+        <label class="search button secondary" title="搜索 ( / )">
+          <svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input id="query" type="search" data-boardui="search" aria-label="搜索灵感、实践和资源" autocomplete="off" placeholder="搜索灵感、实践和资源">
+        </label>
+      </header>
+      <main>
+        <h1 class="sr">精选设计与 AI 做法</h1>
+        <section id="curriculum" aria-label="AI 设计学习路线" hidden>
+          <div class="course-intro">
+            <small id="lesson-count">AI 设计工作流</small>
+            <h2>用 AI 设计客户跟进页</h2>
+            <p>从一句需求开始，做出能筛选客户、查看详情和指派负责人的原型，再检查提交失败时会发生什么。</p>
+            <div class="course-start">
+              <a class="begin button primary" data-boardui="button" data-variant="primary" id="start-lesson" href="/learn?path=workflow&lesson=1">从第 01 课开始 →</a>
+              <a href="/learn?path=workflow">课程目录</a>
+            </div>
+          </div>
+          <div class="tracks" aria-label="按阶段选课"></div>
+        </section>
+        <div class="bar" id="explore-bar">
+          <div id="issue-picker" hidden>
+            <nav aria-label="按日期看精选" id="issue-dates"></nav>
+            <a href="/discover?issue=archive" id="issue-archive">往期目录</a>
+          </div>
+          <label id="scope" hidden><input type="checkbox" id="local-scope">包含本机资料</label>
+          <span id="issue-meta" hidden></span>
+          <h2 id="demo-heading" hidden>单项练习</h2>
+          <a id="guide-index" href="/learn?path=examples" hidden>看 5 个完整项目 →</a>
+          <a id="prompt-guide" href="/learn?path=prompt" hidden>学写提示词 ↗</a>
+          <select id="topics" data-boardui="select" aria-label="按设计类型浏览"></select>
+          <button id="motion" type="button" hidden>暂停动效</button>
+        </div>
+        <section id="issue-intro" aria-labelledby="issue-title" hidden>
+          <h2 id="issue-title"></h2>
+          <p id="issue-summary"></p>
+          <div id="issue-list" hidden></div>
+        </section>
+        <p id="feedback" role="status">正在加载案例…</p>
+        <section id="feed" aria-label="设计作品"></section>
+        <section id="insight-picks" class="rd-board" aria-label="AI 设计洞察" hidden></section>
+        <nav id="issue-turn" aria-label="继续阅读" hidden></nav>
+        <button id="more" hidden>查看更多</button>
+        <section id="matches" aria-label="相关方法与资料"></section>
+        <p id="empty" hidden>没有找到相关内容，试试更短的关键词。<button id="reset">清空搜索</button></p>
+        <footer id="lesson-files" hidden>
+          <a href="/learn?path=guide">按主题选课 →</a>
+          <a href="/student.zip" download="AI设计实训-学员包.zip">离线学员包 ↓</a>
+          <a href="/api/lessons" download="RainDesign-lessons.json">下载课程数据（JSON）↓</a>
+        </footer>
+      </main>
+    </div>
+  </div>
+  <script type="application/json" id="daily-editions">
+    [
+      {
+        "date":"2026-12-21",
+        "headline":"AI 改稿，谁来把关？",
+        "summary":"先审一条候补通知，再从书店网站、产品看板和手绘明信片里，找出纸艺课的三种设计做法。",
+        "question":"只改了几个字，怎么就有座了？",
+        "items":[
+          ["review-copy","纸艺课已满。两条改写建议，一条精简了标题，一条却把「尚未获得座位」改成了「已为你保留座位」。试试只采纳其中一条。","纸艺课候补通知审稿"],
+          ["press-shelf","像挑书一样选课。先用封面吸引人，展开后再读时间、场次和余位。","Stripe Press 的书架"],
+          ["linear-board","同一组报名记录，按编号排方便找人，按状态分列更容易看出谁还在等。","Linear 的两种视图"],
+          ["dear-data","一周的来信画成七朵花。先数花瓣，再翻看图例，猜猜哪天问候补的人最多。","Dear Data 的手绘通信"],
+          ["proofread-original","看原文、放弃这一处、复原整段，三个动作的影响范围不同。怎样在手机上让人分清？","Apple 写作工具的原文对照"],
+          ["suggest-preview","把建议标在原句旁边。接受之前，先读一遍全部采纳后的通知，看看两句话会不会互相矛盾。","Google 文档的建议预览"],
+          ["restore-block","同事已经修正了开课时间。现在只想找回一句候补说明，恢复整页会把时间也改回去。","Notion 的局部恢复"]
+        ]
+      },
+      {
+        "date":"2026-12-20",
+        "headline":"从海报到报名页",
+        "summary":"从一堂纸艺课出发，看设计怎样帮助用户做决定。",
+        "question":"最后一席被抢走，报名页该怎么变？",
+        "items":[
+          ["garden","把纸花缩到页顶，给场次和余位留出空间。最后一席售出时，按钮从「立即报名」变成「加入候补」，旁边写清楚候补暂不占座。","纸艺课海报与报名页"],
+          ["example-landing","距离和难度叠加后没有结果，保留两个筛选条件，让人只放宽其中一个。","徒步路线筛选页"],
+          ["dashboard","整体退款率为 7.53%，两门课却超过了 8%。筛选异常时保留总览，才有对照。","课程退款预警看板"],
+          ["example-pricing","每人每月 39 元，三人一年实际要付 1,404 元。把这两个数字放在一起，省去心算。","团队订阅定价页"],
+          ["motion-0","说话时波形起伏，停顿时光环继续呼吸。静音的一刻也要让人知道它还在听。","语音输入呼吸光环"],
+          ["example-mobile","把「最近制作」放在推荐卡下面，老用户认出饮品和时间，就能找回昨天的配方。","咖啡食谱首页"],
+          ["enroll","名额刚被抢走、等待用户确认和已经加入候补，三种状态要给出三种不同的回应。","报名满员与候补"],
+          ["number-flow","月付和年付相差十元。只滚动十位数，让人看清差价，也能看清计费单位没变。","订阅价格滚动切换"],
+          ["radix-colors","同一组色阶里，浅色铺底，中段画边框，深色排文字。先定用途再选颜色。","界面色阶与用色分工"],
+          ["motion-6","新短语逐段出现时，读过的行保持原位，眼睛就能留在上次读到的位置。","AI 回复逐段显示"]
+        ]
+      },
+      {
+        "date":"2026-12-19",
+        "headline":"列表变化时，怎样跟住目标？",
+        "summary":"从排序、切换到翻页，观察位置和速度。",
+        "question":"拖到哪里，旁边那一行才该让位？",
+        "items":[
+          ["motion-5","盯住被拖起的那一行，再看相邻行何时开始移动。让位的位置提前告诉用户，松手后它会落在哪里。","列表拖动排序"],
+          ["easings","同样的距离和用时，比较先快后慢与先慢后快，挑一条适合抽屉收起的曲线。","抽屉收起的缓动曲线"],
+          ["motion-1","颜色和顺序都不变，试着从网格一路跟到列表里的紫色条目。","网格与列表切换"],
+          ["motion-3","前景退出时，下一张照片同步放大。观察两张图交接的瞬间。","相册翻页转场"],
+          ["motion-4","把进度条放回下载按钮里，成功时替换图标，旁边的操作就不用挪位。","下载按钮进度反馈"],
+          ["motion-2","收起时保留下一条消息的边缘，给展开动作留一条线索。","消息堆叠与展开"]
+        ]
+      },
+      {
+        "date":"2026-12-18",
+        "headline":"小屏幕上的文字与配色",
+        "summary":"从海报到手机界面，看看哪些细节在缩小后消失了。",
+        "question":"只看一眼海报，能找到开场时间吗？",
+        "items":[
+          ["judgment","把两版海报缩到同样大小，先读活动名，再找时间和地点。如果视线一直停在装饰上，试着把日期挪到标题旁边。","展览海报信息层级"],
+          ["lucide","把同一个图标放大一倍，比较线宽跟着变粗和保持固定的区别。","不同尺寸的图标线宽"],
+          ["motion-7","除了底色变暗，滑块的位置也发生变化。遮住颜色还能认出当前模式吗？","明暗模式切换"],
+          ["realtime","把色板放进真实的标题、正文与按钮布局，找出最先看不清的文字。","网页配色预览"],
+          ["motion-8","保留整段波形，只点亮播过的部分。拖回上一处停顿时就有了参照。","录音回放波形"],
+          ["switch-pattern","切换前后保留同一个标签，让开关状态传达变化。再用空格键试一次。","开关标签与键盘操作"]
+        ]
+      }
+    ]
+  </script>
+  <dialog id="story" aria-labelledby="story-title">
+    <div class="story-bar">
+      <strong id="story-type"></strong>
+      <nav id="study-views" aria-label="界面案例" hidden>
+        <button>设计拆解</button>
+        <button>动手实践</button>
+      </nav>
+      <nav id="board-steps" aria-label="看板设计流程" hidden>
+        <button data-step="design">设计拆解</button>
+        <button data-step="practice">动手实践</button>
+        <button data-step="resources">复用资源</button>
+        <button data-step="result">导出成果</button>
+      </nav>
+      <button id="close" aria-label="关闭案例" autofocus>×</button>
+    </div>
+    <div class="spread">
+      <div class="demo"><div id="preview"></div><div id="actions"></div></div>
+      <article>
+        <h2 id="story-title"></h2>
+        <section id="workbench" hidden>
+          <div id="board-design" hidden>
+            <p>运营人员想知道先查哪门课。整体退款率只有 7.53%，低于 8% 的预警线，但两门课已经超过了它。</p>
+            <ol>
+              <li><strong>先看整体，再找例外</strong>总览保留全部订单，筛选只改变下方的课程列表。</li>
+              <li><strong>用同一条线比较</strong>虚线标出 8% 的预警线。选择「只看预警」，对比两门课的退款率。</li>
+              <li><strong>让数字可以查证</strong>展开「品牌视觉实战」，核对 40 笔退款和 320 笔支付，退款率为 12.5%。</li>
+            </ol>
+            <button class="primary advance" data-step="practice">用这张看板试做 →</button>
+          </div>
+          <div id="board-practice">
+          <div class="modes" role="group" aria-label="编辑方式">
+            <button aria-pressed="true">调整原型</button><button aria-pressed="false">外部 AI 改稿</button>
+          </div>
+          <div id="adjust">
+            <label>看板名称<input id="board-name" maxlength="32"></label>
+            <div class="pair">
+              <label>业务示例<select id="industry"></select></label>
+              <label>主色<select id="paint"><option>靛蓝</option><option>松绿</option><option>莓紫</option></select></label>
+            </div>
+            <label class="limit"><span>预警线 <output id="cutoff"></output></span><input type="range" id="threshold" min="1" max="100"></label>
+            <p id="rule"></p>
+          </div>
+          <div id="rewrite" hidden>
+            <label>想换成什么业务？<textarea id="brief" rows="2" maxlength="300" placeholder="例如，比较不同直播间的退货率"></textarea></label>
+            <button id="copy-brief" class="primary">复制改稿提示词</button>
+            <p>本站不调用模型。复制内容包含当前数据，核对后再手动交给 AI。也可以粘贴之前下载的看板数据。</p>
+            <label>看板数据 JSON<textarea id="answer" rows="4" maxlength="12000" spellcheck="false" placeholder="粘贴 JSON，或先试试示例"></textarea></label>
+            <div class="row"><button id="apply-data" class="primary">应用到原型</button><button id="sample-data">填入示例</button></div>
+          </div>
+          <button class="primary advance" data-step="resources">获取当前模板与提示词 →</button>
+          </div>
+          <div id="board-resources" hidden>
+            <div id="template-kind" role="group" aria-label="提示词用途">
+              <button aria-pressed="true">制作页面</button><button aria-pressed="false">改写数据</button>
+            </div>
+            <p id="template-help"></p>
+            <textarea id="board-prompt" aria-label="当前看板的完整提示词" readonly rows="6"></textarea>
+            <div class="row"><button id="copy-template">复制提示词</button><button id="get-json">下载数据 JSON ↓</button></div>
+            <button id="return-rewrite">粘贴 JSON 继续改稿</button>
+            <button class="primary advance" data-step="result">检查并导出原型 →</button>
+          </div>
+          <div id="board-result" hidden>
+            <p id="board-summary"></p>
+            <h3>导出前试一试</h3>
+            <p>切换「只看预警」，确认总览保持不变。展开一行，核对比例与明细。</p>
+            <button class="primary advance" id="finish-board">下载交互原型 HTML ↓</button>
+            <p>文件包含当前看板数据，离线打开即可筛选和查看明细。改稿说明和未应用的输入不会写入文件。</p>
+          </div>
+          <div id="board-status" role="status"></div>
+          <div class="row" id="board-storage"><button id="see-preview">查看效果 ↓</button><button id="save-board">保存到本机</button><button id="load-board" hidden>读取上次保存</button></div>
+        </section>
+        <section id="garden-editor" hidden>
+          <div id="garden-design">
+            <p id="garden-note"></p>
+            <small>参考稿可替换课程名。时间和配色在动手实践里调整。</small>
+            <button class="continue" data-step="practice">改成我的课程 →</button>
+          </div>
+          <div id="garden-practice" hidden>
+            <form id="garden-fields" autocomplete="off">
+              <label>课程名称<input name="title" maxlength="20" required></label>
+              <div class="garden-pair">
+                <label>开课时间<input name="time" maxlength="14" required></label>
+                <label>时长<select name="duration"><option>45 分钟</option><option>60 分钟</option><option>90 分钟</option><option>120 分钟</option></select></label>
+              </div>
+              <label>花朵与按钮配色<select name="palette"><option>柿子橙</option><option>鸢尾紫</option><option>玫瑰红</option></select></label>
+              <label>模拟报名情景<select name="scenario"><option>最后一席被抢</option><option>报名成功</option><option>本场已满</option></select></label>
+            </form>
+            <p>点预览里的按钮，试试报名和候补。仅本机模拟，不会提交信息。</p>
+            <button class="continue" data-step="resources">获取提示词和模板 →</button>
+          </div>
+          <div id="garden-resources" hidden>
+            <div id="garden-intent" role="group" aria-label="提示词用途">
+              <button aria-pressed="true">设计海报</button><button aria-pressed="false">制作报名页</button><button aria-pressed="false">改写文案</button>
+            </div>
+            <textarea id="garden-prompt" aria-label="课程设计提示词" rows="6" readonly></textarea>
+            <div class="garden-pair"><button id="garden-copy">复制提示词</button><button id="garden-json">下载模板 JSON</button></div>
+            <p>本站未连接模型。提示词可手动交给外部 AI。关闭前下载 JSON，下次可粘贴恢复。</p>
+            <details id="garden-import">
+              <summary>用 JSON 更新课程</summary>
+              <textarea id="garden-answer" rows="4" aria-label="课程内容 JSON" maxlength="3000" placeholder="粘贴下载的模板或改写文案得到的 JSON"></textarea>
+              <button id="garden-apply">应用到报名页</button>
+            </details>
+            <button class="continue" data-step="result">预览并导出作品 →</button>
+          </div>
+          <div id="garden-result" hidden>
+            <p id="garden-summary"></p>
+            <button class="continue" id="garden-html">下载交互报名页 HTML ↓</button>
+            <button id="garden-svg">下载课程海报 SVG ↓</button>
+            <p>海报和报名页共用课程信息。HTML 可离线演示，不会真实报名或占座。离开前请下载所需文件。</p>
+          </div>
+          <div id="garden-status" role="status"></div>
+          <button id="garden-preview-link">查看效果 ↓</button>
+        </section>
+        <div id="method"></div>
+        <div class="prompt">
+          <div><strong>提示词</strong><button id="copy" aria-live="polite">复制提示词</button></div>
+          <div id="intent" role="group" aria-label="希望 AI 做什么" hidden></div>
+          <div id="variables"></div>
+          <p id="text"></p>
+        </div>
+        <div id="links"></div>
+      </article>
+    </div>
+  </dialog>
+</body>
+</html>

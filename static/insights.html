@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI 设计洞察 · RainDesign</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/gallery.css">
+  <link rel="stylesheet" href="/navigation.css">
+  <link rel="stylesheet" href="/discover.css">
+  <link rel="stylesheet" href="/insights.css">
+  <script defer src="/navigation.js"></script>
+  <script defer src="/insights.js"></script>
+</head>
+<body class="library-layout">
+  <div id="main">
+    <div class="workspace">
+      <header class="library-header">
+        <div class="site-navigation"></div>
+        <label class="search button secondary" title="搜索文章 ( / )">
+          <svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" id="query" data-boardui="search" aria-label="搜索文章、专题或设计问题" autocomplete="off" placeholder="搜索文章、专题或设计问题" maxlength="120">
+        </label>
+      </header>
+      <main id="insights" class="rd-board">
+        <div id="insight-list">
+          <h1 class="sr">AI 设计洞察</h1>
+          <nav class="site-secondary" id="insight-topics" aria-label="文章分类"></nav>
+          <p id="insight-count" role="status" class="text-body-2-regular"></p>
+          <div id="insight-rows"></div>
+          <div id="insight-empty" hidden>
+            <p>没有找到相关文章，试试其他关键词或分类。</p>
+            <a href="/insights" data-boardui="button" data-variant="secondary">清空筛选</a>
+          </div>
+        </div>
+        <div id="insight-detail" hidden></div>
+        <noscript>请启用 JavaScript 查看文章和练习。</noscript>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

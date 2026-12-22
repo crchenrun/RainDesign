@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" fill="#242622" font-size="20">
+<rect width="1200" height="800" fill="#faf9f5"/>
+<defs><filter id="paper"><feTurbulence baseFrequency=".63" numOctaves="3" stitchTiles="stitch" type="fractalNoise"/><feColorMatrix type="saturate" values="0"/></filter>
+<clipPath id="arch"><rect x="284" y="276" width="774" height="271"/></clipPath>
+<linearGradient id="wall" x2=".2" y2="1"><stop stop-color="#de9d6d"/><stop offset="1" stop-color="#ffce96"/></linearGradient></defs>
+<text x="52" y="60" font-size="36" font-weight="500" font-family="Georgia" font-style="italic">Fieldnotes</text>
+<text x="866" y="56" font-size="17" font-weight="550" >文章　　　随笔　　　关于　　　订阅</text>
+<path stroke="#d4d0c7" d="M50 89h1100"/>
+<text x="284" y="183" font-size="52" font-weight="600" font-family="Songti SC, serif">在光影之间，留一处空白</text>
+<text x="285" y="235" font-size="17" font-weight="400" fill="#716c62" >林原　　  2026 年 10 月 12 日　　  阅读约 8 分钟</text>
+<g clip-path="url(#arch)">
+<rect x="284" y="276" width="774" height="271" fill="#91bccb" rx="0" />
+<path fill="#ae5331" d="M284 450 511 410V308l248-112v380H284Z"/>
+<path fill="url(#wall)" d="M738 185 1080 336V567H738Z"/>
+<path fill="#7e3928" d="M825 560V402a71 94 0 0 1 142 0v158Z"/>
+<path fill="#c5643c" d="M855 560V417a71 94 0 0 1 112-77V560Z"/>
+<path fill="#eeae74" d="M284 334 480 427V556H284Z"/>
+<path fill="#ffce92" d="M440 550 738 375V550Z"/>
+<path fill="#763629" d="M481 550 738 375v30h-31v20h-29v21h-28v21h-30v20h-30v21h-31v21h-29v22Z"/>
+<path fill="#7a3a24" opacity=".63" d="M920 557 1080 390V550Z"/>
+<rect x="284" y="276" width="774" height="271" filter="url(#paper)" opacity=".22"/>
+</g>
+<text x="284" y="579" font-size="16" font-weight="400" fill="#706f69" >午后的回廊，光把墙面分成了两半。</text>
+<text x="49" y="314" font-size="18" font-weight="600" >目录</text><path d="M51 342v160" stroke="#d5cfc3"/><path d="M51 342v32" stroke="#99411e" stroke-width="4"/>
+<text x="69" y="364" font-size="17" font-weight="600" fill="#99411e" >光的形状</text>
+<text x="69" y="407" font-size="17" font-weight="400" fill="#696761" >空间的节奏</text>
+<text x="69" y="450" font-size="17" font-weight="400" fill="#696761" >减法与留白</text>
+<text x="69" y="493" font-size="17" font-weight="400" fill="#696761" >回到日常</text>
+<text x="284" y="656" font-size="31" font-weight="600" >光的形状</text>
+<text x="284" y="709" font-size="21" font-weight="400" >我们总是先看见建筑的轮廓。直到午后，太阳缓慢移过屋顶，一道斜线落在墙上，</text>
+<text x="284" y="750" font-size="21" font-weight="400" >才发现这座房子里还有另一位设计师。它每天只工作几个小时。</text>
+</svg>

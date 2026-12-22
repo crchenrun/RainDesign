@@ -1,0 +1,52 @@
+{
+  "lists": [
+    {"id": "design", "name": "设计 / 工作", "parentId": null, "type": "manual"},
+    {"id": "systems", "name": "设计系统", "parentId": "design", "type": "manual"},
+    {"id": "research", "name": "体验研究", "parentId": null, "type": "manual"},
+    {"id": "smart", "name": "UI 智能列表", "parentId": null, "type": "smart", "query": "tag:UI"}
+  ],
+  "bookmarks": [
+    {
+      "title": "Material Design · 合成收藏",
+      "content": {"type": "link", "url": "https://m3.material.io/"},
+      "tags": ["UI", "组件"],
+      "lists": ["systems", "research"],
+      "createdAt": 1700000000,
+      "note": "人工编写的公开示例，不是真实收藏。同一书签属于两个目录。",
+      "archived": true
+    },
+    {
+      "title": "Material Design · 另一条合成记录",
+      "content": {"type": "link", "url": "https://m3.material.io/"},
+      "tags": ["规范"],
+      "lists": ["systems"],
+      "createdAt": 1700000010,
+      "note": "相同网址、独立标题和笔记；不自动合并。",
+      "archived": false
+    },
+    {
+      "title": "MDN · 合成公开文档",
+      "content": {"type": "link", "url": "https://developer.mozilla.org/"},
+      "tags": ["开发"],
+      "lists": [],
+      "createdAt": 1700000020,
+      "note": null
+    },
+    {
+      "title": "不支持的文字笔记 · 合成示例",
+      "content": {"type": "text", "text": "这里不是网址，应展示为不可选，而非静默丢失。"},
+      "tags": [],
+      "lists": ["research"],
+      "createdAt": 1700000030,
+      "note": null
+    },
+    {
+      "title": "无效协议 · 合成示例",
+      "content": {"type": "link", "url": "javascript:void(0)"},
+      "tags": [],
+      "lists": [],
+      "createdAt": 1700000040,
+      "note": null
+    }
+  ]
+}

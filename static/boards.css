@@ -1,0 +1,72 @@
+.actions,#bar,footer,.compare-pick {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.actions select {max-width:min(32vw,320px)}
+#welcome {margin:32px 0;background:var(--paper);border-radius:20px;text-align:center;padding:clamp(28px,6vw,80px) 16px}
+#welcome h2 {margin:12px 0 0;font-size:clamp(19px,2vw,28px)}
+#welcome p,#none {color:var(--muted);line-height:1.8;margin:10px auto 24px}
+#collage {display:flex;justify-content:center;align-items:center;margin:16px 0 48px}
+#collage:empty {display:none}
+#collage img {width:min(31%,285px);border-radius:10px;box-shadow:0 8px 30px #1626191f;transform:rotate(-9deg)}
+#collage img:nth-child(2) {z-index:1;transform:translateY(-9%);margin-inline:-5%}
+#collage img:nth-child(3) {transform:rotate(9deg)}
+.brief {display:grid;grid-template-columns:1fr 1.2fr 1.6fr;gap:20px;background:var(--paper);padding:19px 22px;border-radius:15px}
+.brief label {font-size:12px;color:var(--muted);min-width:0}
+.brief :is(input,textarea) {font-size:14px;color:var(--ink);display:block;width:100%;border:0;padding:6px 0 0;background:none;line-height:1.6;border-radius:0}
+.brief input {font-size:20px;font-weight:600;letter-spacing:-.5px}
+textarea {resize:vertical}
+#bar {position:sticky;top:0;padding:17px 0;background:white;z-index:2}
+#bar strong {margin-right:6px}
+#status {font-size:12px;color:var(--muted);margin-left:auto}
+#references {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 22px;padding-top:6px}
+article {min-width:0;scroll-margin-top:100px}
+.photo {position:relative;aspect-ratio:720/440;background:var(--paper);border-radius:13px;display:grid;place-items:center;color:var(--muted)}
+.photo img {display:block;width:100%;height:100%;border-radius:inherit;outline:1px solid #13281712;outline-offset:-1px}
+.photo:has(:checked) {outline:3px solid var(--accent);outline-offset:2px}
+.compare-pick {position:absolute;right:10px;top:10px;background:#fffe;border-radius:8px;gap:4px;padding:8px 10px;font-size:12px;cursor:pointer;color:var(--ink);box-shadow:0 1px 5px #10271720}
+.compare-pick input {margin:0}
+.compare-pick:has(:checked) {background:var(--accent);color:white}
+.caption small {color:var(--muted);font-variant-numeric:tabular-nums}
+.caption a:hover,article button:hover {color:var(--accent)}
+.info,.observation,article button,#package p {font-size:12px;color:var(--muted);line-height:1.7;overflow-wrap:anywhere}
+.observation {white-space:pre-wrap}
+article textarea {margin-top:10px;display:block;line-height:1.65;width:100%;scroll-margin-top:140px}
+article .actions button {padding:8px 2px;min-height:36px}
+article button:last-child,footer button {margin-left:auto}
+article button:last-child:hover,footer button:hover {color:#a14340}
+footer {margin-top:32px;justify-content:space-between}
+#spread {width:min(96vw,1550px);max-width:96vw}
+#pair {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(min(80vw,350px),1fr);gap:22px;overflow:auto;padding:5px 24px 24px;scroll-snap-type:x proximity;scroll-padding:24px}
+#pair article {scroll-snap-align:start}
+#pair:focus-visible {outline-offset:-3px}
+#spread .dialog-header {position:sticky;top:0;background:white;z-index:1}
+#package p {margin:0 0 14px}
+#package .check-label {font-size:13px;padding:6px 0}
+#package #summary {color:var(--accent);margin:15px 0 8px}
+#export-images {display:flex;flex-wrap:wrap;gap:6px;overflow:auto;max-height:18vh}
+#export-images img {width:min(102px,30%);aspect-ratio:720/440;border-radius:5px}
+#manifest {white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);padding:16px;overflow:auto;max-height:35dvh;border-radius:10px;font:12px/1.6 monospace}
+@media(min-width:1550px) {#references {grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1050px) {
+  #references {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .brief {grid-template-columns:1fr 1fr}
+  .brief label:first-child {grid-column:1/-1}
+}
+@media(max-width:760px) {
+  .heading {margin-bottom:18px}
+  .heading .actions {width:100%}
+  .actions select {max-width:100%;width:0;flex:1}
+  .brief {grid-template-columns:1fr;gap:14px;padding:15px}
+  .brief textarea {font-size:13px}
+  #bar {padding:12px 0;gap:7px}
+  #bar .button {min-height:36px;padding:7px 10px;font-size:12px}
+  #bar strong {font-size:13px;margin-right:0}
+  #pair {padding:6px 16px 18px;scroll-padding:16px;gap:12px}
+  .dialog-header,.dialog-footer {padding:14px 16px}
+  .dialog-content {padding:4px 16px 18px}
+}
+@media(max-width:570px) {
+  #references {grid-template-columns:minmax(0,1fr);gap:18px}
+  #bar {display:grid;grid-template-columns:1fr auto auto}
+  #status {margin-left:0}
+  #spread .dialog-footer {flex-wrap:wrap}
+  .chips svg {width:13px;height:13px}
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>动效示例 · RainDesign</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/gallery.css">
+  <link rel="stylesheet" href="/visuals.css">
+  <link rel="stylesheet" href="/motion.css">
+  <link rel="stylesheet" href="/navigation.css">
+  <script defer src="/navigation.js"></script>
+  <script defer src="/visual-common.js"></script>
+  <script defer src="/motion-library.js"></script>
+  <script defer src="/motion.js"></script>
+</head>
+<body class="showcase archive-view">
+  <a href="#examples" class="skip-link">跳至动效</a>
+  <header>
+    <a class="brand" href="/"><span class="brand-mark">R</span>RainDesign</a>
+    <div class="site-navigation"><a href="/?collection=library">全部资源</a></div>
+    <span class="local">仅本机可见</span>
+  </header>
+  <main>
+    <div class="heading">
+      <h1>原创动效示例 <em>Motion</em></h1>
+      <button id="toggle-all" class="button secondary"></button>
+    </div>
+    <div class="tabs" id="groups" role="group" aria-label="按场景筛选"></div>
+    <section id="examples" aria-label="动效示例" tabindex="-1"></section>
+  </main>
+  <dialog id="player" aria-labelledby="example-title" aria-describedby="note">
+    <div class="dialog-header">
+      <h2 id="example-title"></h2>
+      <button class="close-button" aria-label="关闭" autofocus>✕</button>
+    </div>
+    <div class="stage" aria-hidden="true"></div>
+    <div class="transport">
+      <button id="play"></button>
+      <button id="restart" aria-label="重播"></button>
+      <input type="range" id="position" min="0" step="1" aria-label="播放进度">
+      <span id="time"></span>
+      <select id="speed" aria-label="播放速度">
+        <option value="0.25">0.25×</option>
+        <option value="0.5">0.5×</option>
+        <option value="1" selected>1×</option>
+      </select>
+    </div>
+    <p id="note"></p>
+    <a id="motion-method" class="button secondary">查看 AI 做法与提示词</a>
+  </dialog>
+</body>
+</html>

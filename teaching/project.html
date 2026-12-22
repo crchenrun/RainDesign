@@ -1,0 +1,44 @@
+<section id="project">
+  <div class="line"><span class="meta">项目 02　/　收藏搜索　·　课堂模拟</span><a href="#learn">回到练习卡 ↑</a></div>
+  <h2 id="projectTitle"></h2>
+  <p id="brief"></p>
+  <nav id="steps" aria-label="项目步骤"></nav>
+  <div class="workspace">
+    <article id="task">
+      <small id="taskLabel"></small>
+      <h3 id="taskTitle"></h3>
+      <p id="methodText"></p>
+      <div class="hint"><b>动手试试</b><p id="action"></p></div>
+      <details id="instructions"><summary>这一步怎么用 AI</summary>
+        <p id="toolChoice"></p><p id="projectPrompt"></p>
+        <button class="dark" id="copyTask" aria-live="polite">复制题面、数据和提示词</button>
+      </details>
+      <div id="cardLinks" class="row"></div>
+    </article>
+    <div class="panel" id="sandbox">
+      <div class="line"><b>我的收藏</b><div id="layout" role="group" aria-label="排列方式">
+        <button id="flat" aria-pressed="false">逐条</button><button id="grouped" aria-pressed="true">归组</button>
+      </div></div>
+      <div class="row">
+        <input class="wide" id="keyword" type="search" placeholder="搜名称、主题或摘录" aria-label="搜索模拟收藏" maxlength="80">
+        <select id="origin" aria-label="筛选模拟来源"><option value="">全部来源</option></select>
+      </div>
+      <div class="line"><small id="stats" role="status"></small><button id="resetSearch">清空条件</button></div>
+      <div id="results"></div>
+      <div class="line controls"><button id="fail" class="light">模拟读取失败</button><button id="capture" class="dark">记录本次结果</button></div>
+      <small>可连续记录多次，对比同一步的不同操作。</small>
+    </div>
+    <div class="answerBox">
+      <div class="line"><b id="outputName"></b><small id="progress"></small></div>
+      <label id="question" for="responseText"></label>
+      <textarea id="responseText" rows="4" placeholder="写下你的判断和依据…"></textarea>
+      <div id="observations" aria-live="polite"></div>
+      <details id="sample"><summary>对照示例与验收条件</summary><p id="sampleText"></p><h3>验收</h3><p id="criteria"></p></details>
+      <div class="line"><button id="stepBack" class="light">← 上一步</button><button id="stepNext" class="dark">下一步 →</button></div>
+    </div>
+  </div>
+  <div class="line nav"><small>作答只保留到本页关闭或刷新。可随时导出作业，附带题面和 AI 评审提示词。页面不会上传内容。</small>
+    <button class="dark" id="exportWork">导出作业 .md ↓</button>
+  </div>
+  <details><summary>查看归组规则与案例说明</summary><p id="rules"></p><p id="basis"></p></details>
+</section>

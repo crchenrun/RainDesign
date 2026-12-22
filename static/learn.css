@@ -1,0 +1,51 @@
+#course {max-width:1260px;margin:6px auto 0;padding:0 10px 32px 0}
+#intro {padding:18px 0 10px}
+.eyebrow {font-size:12px;color:#6a6a6a;letter-spacing:.05em}
+#course h1 {font-size:clamp(26px,2.55vw,39px);line-height:1.28;letter-spacing:-.04em;margin:12px 0;font-weight:640}
+#course p {font-size:15px;line-height:1.8;margin:10px 0 20px;color:#515151}
+.line,.course-actions,#course-files {display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.line {justify-content:space-between;gap:10px}
+#course h2 {font-size:19px;font-weight:600;margin:0}
+#overview>.line {padding:26px 0 18px}
+#course a:not(.button):hover {color:#111;text-decoration:underline;text-underline-offset:4px}
+#overview>.line>a,#back,#practice a,#course-files a,.lesson-nav>a:not(.button) {font-size:13px;color:#555}
+#syllabus {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 32px}
+#syllabus section {border-top:1px solid #dedede;padding-top:15px}
+#syllabus h3 {font-size:16px;font-weight:600;margin:0 0 9px}
+#syllabus h3 span {color:#828282;font:13px ui-monospace,monospace;margin-right:10px}
+#syllabus a {display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:6px 0;font-size:14px;color:#424242;line-height:1.55}
+#syllabus a span {font-size:12px;color:#999}
+#syllabus p {font-size:13px;color:#737373;margin:4px 0}
+#progress {margin-left:8px;white-space:nowrap}
+#syllabus .done span {font-size:15px;color:#267047}
+#practice {border-top:1px solid var(--line);padding-top:20px}
+#practice p {margin-bottom:12px}
+.practice-actions,.completion,.completion label {display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px}
+#practice a {text-decoration:underline;text-underline-offset:4px;line-height:1.8;color:#293e69}
+.completion {margin-top:24px;border-block:1px solid var(--line);padding:16px 0;justify-content:space-between}
+.completion label {gap:8px;cursor:pointer;font-size:14px}
+.completion input {margin:0;accent-color:#171717}
+.completion small {font-size:12px;color:#666}
+#course>#course-files {padding:18px 0 30px;border-top:1px solid #eee;margin-top:40px}
+#lesson {max-width:760px;margin:24px auto}
+#lesson dl {display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:14px}
+#lesson dt {color:#777}
+#lesson dd {margin:0}
+#lesson details {border-block:1px solid var(--line);margin:22px 0}
+#lesson summary {cursor:pointer;font-size:14px;padding:14px 0}
+#lesson .prompt-block {padding:18px 22px;background:#f5f5f6;border-radius:10px}
+#lesson .prompt-block p {margin-bottom:0;color:#222}
+#manual {width:100%;height:130px}
+#lesson .lesson-nav {margin-top:28px}
+#next {margin-left:auto}
+@media(max-width:1000px) {#syllabus {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px) {
+  #course {margin:0;padding:0 0 24px}
+  .course-actions,#course-files {gap:10px}
+  #course-files a {font-size:12px}
+  #intro {padding:12px 0}
+  #course p {font-size:14px}
+  #overview>.line {padding:18px 0}
+  #course h2 {font-size:17px}
+}
+@media(max-width:590px) {#syllabus {grid-template-columns:1fr;gap:16px}}

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>灵感画廊 · RainDesign</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/gallery.css">
+  <link rel="stylesheet" href="/visuals.css">
+  <link rel="stylesheet" href="/navigation.css">
+  <script defer src="/navigation.js"></script>
+  <script defer src="/visual-common.js"></script>
+  <script defer src="/prompt-library.js"></script>
+  <script defer src="/visuals.js"></script>
+</head>
+<body class="showcase archive-view">
+  <a href="#wall" class="skip-link">跳至画廊</a>
+  <header>
+    <a class="brand" href="/"><span class="brand-mark">R</span>RainDesign</a>
+    <div class="site-navigation"></div>
+    <span class="local">仅本机可见</span>
+  </header>
+  <main>
+    <div class="heading">
+      <h1>参考图库</h1>
+      <form id="finder" class="search-box" role="search">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0"/></svg>
+        <input id="query" type="search" aria-label="搜索画廊" placeholder="输入关键词，或描述你想找的画面" autocomplete="off" aria-describedby="search-help"><kbd>/</kbd>
+        <button class="button primary" id="describe" hidden>按描述找</button>
+      </form>
+    </div>
+    <section id="ideas" aria-label="灵感检索" hidden>
+      <span class="sr-only" id="search-help">输入时按原词搜索，回车按描述匹配本机标注。可用“不要”排除一个条件。</span>
+      <div id="suggestions">
+        <span>试试</span>
+        <button data-example="适合 AI 产品官网的深色科技感设计">深色科技感的 AI 官网</button>
+        <button data-example="简洁、有高级感的 B 端后台">简洁高级的 B 端后台</button>
+        <button data-example="紫色渐变工具页">紫色渐变工具页</button>
+        <button data-example="蓝色产品官网，不要插画">蓝色官网，不要插画</button>
+      </div>
+      <div id="interpretation" hidden>
+        <div id="conditions" aria-label="识别出的条件"></div>
+        <label><input type="checkbox" id="strict">只看全部命中</label>
+        <button id="literal" class="text-button">改用原词</button>
+      </div>
+      <p id="search-info" role="status" hidden></p>
+    </section>
+    <section class="direction-bar" id="direction-bar" hidden>
+      <div id="directions" class="directions" role="group" aria-label="参考方向"></div>
+      <a id="related-inbox" target="_blank" rel="noopener">整理同方向收藏 ↗</a>
+    </section>
+    <div class="bar">
+      <span role="status" id="total">加载本机图片…</span>
+      <button class="text-button" id="clear" hidden>清空筛选</button>
+      <button class="text-button" id="pick-top" hidden></button>
+      <button type="button" id="toggle-tools" class="text-button" aria-controls="tools" aria-expanded="false">更多筛选</button>
+      <a id="boards-link" class="text-button" href="/boards">查看灵感板 ↗</a>
+    </div>
+    <section id="tools" aria-label="组合筛选" hidden>
+      <div class="tabs" role="group" aria-label="图片来源" id="kinds"></div>
+      <div class="facets">
+        <select id="style" aria-label="设计风格"></select>
+        <select id="page_type" aria-label="页面类型"></select>
+        <select id="scene" aria-label="应用场景"></select>
+        <select id="status" aria-label="标注状态"></select>
+      </div>
+      <div id="colors" role="group" aria-label="配色"></div>
+      <a id="visual-export" href="/api/visuals" download="raindesign-visuals.json" hidden>正式库标注 JSON ↓</a>
+    </section>
+    <div id="error" role="alert" class="error-panel" hidden></div>
+    <section id="wall" aria-label="图片列表" tabindex="-1" aria-busy="true"></section>
+    <div id="empty" class="empty-state" hidden>
+      <h2></h2><p></p><button class="button secondary" id="reset">清空筛选</button>
+      <a href="/?view=inbox&preview=ready" class="button primary">去整理收藏 ↗</a>
+    </div>
+    <div class="more-row"><button id="more" class="button secondary" hidden></button></div>
+    <div id="selection" hidden>
+      <button id="clear-picks">清空</button>
+      <button id="add-picks" class="button primary"></button>
+    </div>
+    <footer>方向可重叠，包含整页与局部参考。公开演示来自示例或文档，建议标注可修正。JSON 仅含与正式库网址匹配的标注。</footer>
+  </main>
+  <dialog id="picker" aria-labelledby="picker-title">
+    <form id="pick-form">
+      <div class="dialog-header"><h2 id="picker-title">加入项目灵感板</h2><button class="close-button" type="button" aria-label="关闭" id="cancel-picks">×</button></div>
+      <div class="dialog-content">
+        <div id="chosen-images"></div>
+        <label class="field">目标项目<select id="destination"></select></label>
+        <label class="field" id="create-field">新项目名称<input id="create-name" maxlength="80" placeholder="例如，春季活动落地页"></label>
+        <p id="pick-summary" role="status"></p>
+        <div class="error-panel" id="pick-error" role="alert" hidden></div>
+        <div class="controls"><a class="button secondary" id="go-project">查看灵感板</a><button class="button primary" id="confirm-picks">确认加入</button></div>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="viewer" aria-labelledby="title">
+    <div class="viewer-head">
+      <button id="prev" aria-label="上一张">←</button>
+      <span id="position"></span>
+      <button id="next" aria-label="下一张">→</button>
+      <button id="pick-current">选入灵感板</button>
+      <button id="close" aria-label="关闭">×</button>
+    </div>
+    <div class="spread">
+      <section class="preview">
+        <div id="frame"><img id="shot" alt="画面预览"></div>
+        <button type="button" class="text-button" id="zoom-component" hidden>放大移动组件</button>
+        <div id="palette" aria-label="图片取色"></div>
+        <div id="sample" role="status"></div>
+        <div class="image-actions">
+          <button id="copy-image">复制参考图</button>
+          <a id="save-image" download>保存参考图 ↓</a>
+          <a id="extract" target="_blank" rel="noopener">提炼知识卡 ↗</a>
+        </div>
+      </section>
+      <div class="reference-side">
+        <div class="side-heading"><span id="source"></span><button id="annotate" aria-controls="annotation" aria-expanded="false">编辑标注</button></div>
+        <h2 id="title"></h2>
+        <div id="why" hidden></div>
+        <div id="reuse">
+          <div class="prompt-editor" role="region" aria-label="提示词"></div>
+          <a id="ai-method" target="_blank" rel="noopener" hidden></a>
+        </div>
+        <form id="annotation" hidden>
+        <a id="url" target="_blank" rel="noopener noreferrer"></a>
+        <div class="fields">
+          <label>设计风格<input name="style" list="styles" required maxlength="32" placeholder="输入或选择"><datalist id="styles"></datalist></label>
+          <label>配色<select name="color" required></select></label>
+          <label>页面类型<input name="page_type" list="types" required maxlength="32" placeholder="输入或选择"><datalist id="types"></datalist></label>
+          <label>应用场景<input name="scene" list="scenes" required maxlength="32" placeholder="输入或选择"><datalist id="scenes"></datalist></label>
+        </div>
+        <fieldset id="direction-options" hidden></fieldset>
+        <label>设计观察<textarea rows="3" name="note" maxlength="500" placeholder="记录值得借鉴的构图、信息层级或细节"></textarea></label>
+        <p id="scope"></p>
+        <div id="save-error" role="alert" class="error-panel" hidden></div>
+        <div class="controls">
+          <button type="button" id="restore" class="text-button">恢复建议</button>
+          <button type="submit" id="save" class="button primary">确认标注</button>
+        </div>
+        </form>
+      </div>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

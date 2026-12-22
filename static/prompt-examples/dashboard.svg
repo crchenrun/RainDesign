@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" fill="#15233e" font-size="20">
+<rect width="1200" height="800" fill="#f2f5fa"/>
+<defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="#4376ff" stop-opacity=".24"/><stop offset="1" stop-color="#4376ff" stop-opacity="0"/></linearGradient>
+<path id="trend" d="M301 450C360 429 375 451 416 410S483 447 532 405 597 351 648 380 714 399 758 362 805 344 847 372 899 418 937 370 996 327 1033 350 1101 355 1143 316"/></defs>
+<rect x="0" y="0" width="195" height="800" fill="#151f35" rx="0" /><text x="25" y="58" font-size="33" font-weight="700" fill="#f5f9ff" >Orbit</text><text x="115" y="55" font-size="15" font-weight="400" fill="#aebbd7" >商户版</text>
+<rect x="15" y="100" width="164" height="48" fill="#315fee" rx="8" />
+<text x="37" y="131" font-size="18" font-weight="500" fill="#fff" >▦　数据概览</text>
+<text x="37" y="196" font-size="18" font-weight="500" fill="#beccdf" >▤　订单管理</text>
+<text x="37" y="261" font-size="18" font-weight="500" fill="#beccdf" >◫　商品管理</text>
+<text x="37" y="326" font-size="18" font-weight="500" fill="#beccdf" >◎　客户分析</text>
+<text x="37" y="391" font-size="18" font-weight="500" fill="#beccdf" >⚙　店铺设置</text>
+<text x="30" y="753" font-size="17" font-weight="500" fill="#fff" >上海旗舰店  ⌄</text>
+<text x="227" y="59" font-size="29" font-weight="650" >经营概览</text><text x="924" y="54" font-size="17" font-weight="500" fill="#53647a" >12 月 14 日 — 12 月 20 日  ▾</text>
+<g transform="translate(226 92)">
+<rect x="0" y="0" width="221" height="133" fill="#fff" rx="13" />
+<text x="19" y="32" font-size="16" font-weight="500" fill="#5d6e87" >销售额（元）</text>
+<text x="19" y="77" font-size="31" font-weight="650" >186,420.00</text>
+<text x="19" y="110" font-size="15" font-weight="400" fill="#65728a" >较上周</text><text x="79" y="110" font-size="16" font-weight="500" fill="#007e60" >↗ 18.6%</text></g>
+<g transform="translate(466 92)">
+<rect x="0" y="0" width="221" height="133" fill="#fff" rx="13" />
+<text x="19" y="32" font-size="16" font-weight="500" fill="#5d6e87" >支付订单</text>
+<text x="19" y="77" font-size="31" font-weight="650" >1,284</text>
+<text x="19" y="110" font-size="15" font-weight="400" fill="#65728a" >较上周</text><text x="79" y="110" font-size="16" font-weight="500" fill="#007e60" >↗ 12.4%</text></g>
+<g transform="translate(706 92)">
+<rect x="0" y="0" width="221" height="133" fill="#fff" rx="13" />
+<text x="19" y="32" font-size="16" font-weight="500" fill="#5d6e87" >访客人数</text>
+<text x="19" y="77" font-size="31" font-weight="650" >32,100</text>
+<text x="19" y="110" font-size="15" font-weight="400" fill="#65728a" >较上周</text><text x="79" y="110" font-size="16" font-weight="500" fill="#007e60" >↗ 21.1%</text></g>
+<g transform="translate(946 92)">
+<rect x="0" y="0" width="221" height="133" fill="#fff" rx="13" />
+<text x="19" y="32" font-size="16" font-weight="500" fill="#5d6e87" >支付转化率</text>
+<text x="19" y="77" font-size="31" font-weight="650" >4.00%</text>
+<text x="19" y="110" font-size="15" font-weight="400" fill="#65728a" >较上周</text><text x="79" y="110" font-size="16" font-weight="500" fill="#cf4943" >↘ 0.31%</text></g>
+<rect x="226" y="246" width="941" height="291" fill="#fff" rx="13" />
+<text x="248" y="284" font-size="20" font-weight="600" >销售额趋势</text>
+<circle cx="952" cy="278" r="5" fill="#315fee"/><circle cx="1053" cy="278" r="5" fill="#c2c8db"/>
+<text x="967" y="284" font-size="16" font-weight="400" fill="#51627b" >本周　　　 上周</text>
+<path stroke="#e8edf4" d="M301 322h842"/><text x="246" y="327" font-size="14" font-weight="400" fill="#7887a1" >4 万</text>
+<path stroke="#e8edf4" d="M301 371h842"/><text x="246" y="376" font-size="14" font-weight="400" fill="#7887a1" >3 万</text>
+<path stroke="#e8edf4" d="M301 420h842"/><text x="246" y="425" font-size="14" font-weight="400" fill="#7887a1" >2 万</text>
+<path stroke="#e8edf4" d="M301 469h842"/><text x="246" y="474" font-size="14" font-weight="400" fill="#7887a1" >1 万</text>
+<path fill="url(#area)" d="M301 450C360 429 375 451 416 410S483 447 532 405 597 351 648 380 714 399 758 362 805 344 847 372 899 418 937 370 996 327 1033 350 1101 355 1143 316V477H301Z"/>
+<use href="#trend" fill="none" stroke="#315fee" stroke-width="4"/>
+<path d="M301 453Q369 400 428 453T583 431T729 399T881 432T1010 392T1143 368" fill="none" stroke="#aab7d5" stroke-dasharray="8 5" stroke-width="3"/>
+<text x="295" y="510" font-size="15" font-weight="400" fill="#75839a" >12/14</text>
+<text x="432" y="510" font-size="15" font-weight="400" fill="#75839a" >12/15</text>
+<text x="569" y="510" font-size="15" font-weight="400" fill="#75839a" >12/16</text>
+<text x="706" y="510" font-size="15" font-weight="400" fill="#75839a" >12/17</text>
+<text x="843" y="510" font-size="15" font-weight="400" fill="#75839a" >12/18</text>
+<text x="980" y="510" font-size="15" font-weight="400" fill="#75839a" >12/19</text>
+<text x="1117" y="510" font-size="15" font-weight="400" fill="#75839a" >12/20</text>
+<rect x="226" y="556" width="941" height="258" fill="#fff" rx="13" />
+<text x="249" y="595" font-size="20" font-weight="600" >最近订单</text><text x="1050" y="595" font-size="16" font-weight="500" fill="#315fee" >全部订单  ›</text>
+<rect x="242" y="610" width="910" height="41" fill="#f6f7fa" rx="4" />
+<text x="254" y="637" font-size="16" font-weight="400" fill="#67768d" >订单编号</text><text x="457" y="637" font-size="16" font-weight="400" fill="#67768d" >商品</text><text x="697" y="637" font-size="16" font-weight="400" fill="#67768d" >金额</text><text x="883" y="637" font-size="16" font-weight="400" fill="#67768d" >下单时间</text><text x="1053" y="637" font-size="16" font-weight="400" fill="#67768d" >状态</text>
+<text x="254" y="684" font-size="16" font-weight="400" fill="#223550" >NO. 2804</text><text x="457" y="684" font-size="16" font-weight="400" fill="#223550" >深海蓝双肩包</text><text x="697" y="684" font-size="16" font-weight="400" fill="#223550" >¥ 359.00</text><text x="883" y="684" font-size="16" font-weight="400" fill="#223550" >14:32:16</text><text x="1053" y="684" font-size="16" font-weight="400" fill="#ba6205" >待发货</text>
+<text x="254" y="731" font-size="16" font-weight="400" fill="#223550" >NO. 2803</text><text x="457" y="731" font-size="16" font-weight="400" fill="#223550" >帆布斜挎包</text><text x="697" y="731" font-size="16" font-weight="400" fill="#223550" >¥ 189.00</text><text x="883" y="731" font-size="16" font-weight="400" fill="#223550" >14:29:03</text><text x="1053" y="731" font-size="16" font-weight="400" fill="#13846e" >已发货</text>
+<text x="254" y="778" font-size="16" font-weight="400" fill="#223550" >NO. 2802</text><text x="457" y="778" font-size="16" font-weight="400" fill="#223550" >旅行收纳袋</text><text x="697" y="778" font-size="16" font-weight="400" fill="#223550" >¥ 129.00</text><text x="883" y="778" font-size="16" font-weight="400" fill="#223550" >14:18:27</text><text x="1053" y="778" font-size="16" font-weight="400" fill="#13846e" >已发货</text>
+</svg>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RainDesign</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/gallery.css">
+  <link rel="stylesheet" href="/navigation.css">
+  <link rel="stylesheet" href="/discover.css">
+  <link rel="stylesheet" href="/dashboard.css">
+  <link rel="stylesheet" href="/catalog.css">
+  <script defer src="/navigation.js"></script>
+  <script defer src="/practice/visual.js"></script>
+  <script defer src="/guide.js"></script>
+  <script defer src="/dashboard.js"></script>
+  <script defer src="/catalog.js"></script>
+</head>
+<body class="library-layout catalog">
+  <div id="main">
+    <div class="workspace">
+      <header class="library-header">
+        <div class="site-navigation"></div>
+        <label class="search button secondary" title="搜索 ( / )">
+          <svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input id="query" type="search" data-boardui="search" autocomplete="off" aria-label="搜索当前栏目">
+        </label>
+      </header>
+      <main>
+        <nav class="site-secondary" id="skill-groups" aria-label="Skill 分类" hidden></nav>
+        <section id="skill-intro" hidden>
+          <h1 class="sr">设计 Skills</h1>
+          <span id="skill-count" role="status"></span>
+          <select id="skill-source" data-boardui="select" aria-label="按作者筛选" hidden><option value="">全部作者</option></select>
+          <a id="export-skills" download="RainDesign-skills.json">下载完整目录（JSON）↓</a>
+          <a href="/learn?path=skill">学写 Skill →</a>
+        </section>
+        <h1 class="sr" id="method-title">任务手册</h1>
+        <p role="status" id="notice">正在加载目录…</p>
+        <div id="catalog"></div>
+        <p id="no-results" hidden>当前分类下没有匹配的内容。<button>清空筛选条件</button></p>
+      </main>
+    </div>
+  </div>
+  <dialog id="skill-detail" aria-labelledby="skill-title">
+    <div class="story-bar"><code></code><button id="close" aria-label="关闭 Skill">×</button></div>
+    <h2 id="skill-title"></h2>
+    <div id="github-skill" hidden>
+      <p id="skill-note"></p>
+      <p>作者仓库　<a id="repository" target="_blank" rel="noopener noreferrer"></a></p>
+      <div class="skill-actions">
+        <a class="begin button primary" id="source-link" target="_blank" rel="noopener noreferrer">在 GitHub 看原文 ↗</a>
+        <a id="demo-link" target="_blank" rel="noopener noreferrer" hidden>看作者示例 ↗</a>
+        <button id="copy-source">复制原文链接</button>
+      </div>
+      <p role="status" id="source-status"></p>
+      <div id="category-exercise"></div>
+    </div>
+    <div id="lesson-skill" hidden>
+      <p>RainDesign · 课堂练习</p>
+      <dl></dl>
+      <div class="skill-actions">
+        <button class="begin button primary" id="copy-skill">复制 Skill 说明</button>
+        <a id="get-skill" download="SKILL.md">下载 SKILL.md ↓</a>
+      </div>
+      <p role="status" id="copy-status"></p>
+      <details><summary>查看完整说明</summary><pre></pre></details>
+      <div id="related"></div>
+    </div>
+  </dialog>
+</body>
+</html>

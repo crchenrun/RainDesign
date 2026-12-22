@@ -1,0 +1,55 @@
+button.kit-entry {background:#edf4ef;color:#195f49;border:1px solid #cbded4;border-radius:9px;font-family:inherit;font-size:13px;line-height:1.5;padding:8px 12px;margin:6px 0;max-width:100%}
+button.kit-entry:hover {background:#dcece2;color:#0c4231}
+body:has(#toolkit[open]) {overflow:hidden}
+#toolkit {width:min(990px,95vw);height:min(770px,92dvh);max-width:none;max-height:none;border:0;padding:0;margin:auto;background:#fff;color:#18251f;border-radius:18px;box-shadow:0 18px 85px #0b211b30;font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;overflow:hidden}
+#toolkit[open] {display:flex;flex-direction:column}
+#toolkit::backdrop {background:#0b191460}
+#toolkit :is(button,input,textarea) {font:inherit;color:inherit;border:1px solid #dbe2de;border-radius:8px;background:white;text-align:left;margin:0;padding:7px 12px;max-width:100%}
+#toolkit button:hover {background:#f1f6f3}
+#toolkit button:is([aria-pressed=true],.kit-primary) {color:white;background:#174c3c;border-color:#174c3c}
+#toolkit :is(button,input,textarea,summary,a):focus-visible {outline:2px solid #cf632b;outline-offset:-2px}
+#toolkit :is(.kit-top,.kit-bar,.kit-actions,#kit-tabs) {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#toolkit .kit-top {padding:18px 26px 12px}
+#kit-title {font-size:19px}
+#toolkit :is(#kit-close,#kit-reset) {border:0;color:#46574f;margin-left:auto;font-size:13px}
+#toolkit :is(small,#kit-scope,.kit-actions span) {font-size:12px;color:#607068;line-height:1.65}
+#toolkit .kit-bar {padding:0 26px 17px;border-bottom:1px solid #e2e7e3}
+#toolkit #kit-query {flex:1;min-width:130px;max-width:285px;margin-left:auto}
+#toolkit #kit-reset {margin-left:0}
+#toolkit .kit-columns {display:grid;grid-template-columns:30% minmax(0,1fr);flex:1;min-height:0}
+#kit-list,#kit-detail {overflow:auto;overscroll-behavior:contain;min-width:0;scrollbar-width:thin}
+#toolkit #kit-list {background:#f6f8f6;padding:14px;border-right:1px solid #ebeeeb}
+#toolkit #kit-list button {display:flex;align-items:baseline;gap:12px;border:none;width:100%;background:transparent;padding:11px 13px;line-height:1.45}
+#toolkit #kit-list button:hover {background:#ebf0ed}
+#toolkit #kit-list button[aria-pressed=true] {background:#dcebe2;color:#124b38;font-weight:600}
+#toolkit #kit-list small {font:12px ui-monospace,monospace;color:#50675a}
+#kit-detail {padding:26px 36px 34px;overflow-wrap:anywhere;outline:none}
+#toolkit h3 {font-size:24px;letter-spacing:-.025em;line-height:1.35;margin:4px 0 18px}
+#toolkit h4 {font-size:14px;font-weight:630;margin:20px 0 4px}
+#toolkit p {font-size:15px;line-height:1.8;color:#3c4942;margin:0 0 13px;white-space:pre-wrap}
+#toolkit .kit-actions {margin:10px 0 16px;font-size:13px}
+#toolkit label {display:block;font-size:13px;margin:10px 0}
+#toolkit textarea {display:block;resize:vertical;width:100%;padding:9px 12px;margin-top:4px;font-size:14px}
+#toolkit .kit-preview {background:#f5f7f5;border-radius:10px;padding:16px;margin:14px 0}
+#toolkit details {padding:0;border:0;margin:12px 0}
+#toolkit summary,#toolkit a {font-size:13px;color:#195f49;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+#toolkit details p {font-size:14px;margin-top:10px}
+@media(max-width:740px){
+  #toolkit {width:100vw;height:100dvh;border-radius:0}
+  #toolkit .kit-top {padding:10px 12px 6px}
+  #kit-title {font-size:16px}
+  #toolkit .kit-bar {padding:0 12px 10px}
+  #toolkit #kit-tabs {width:100%;flex-wrap:nowrap;gap:4px}
+  #toolkit #kit-tabs button {padding:7px 0;text-align:center;flex:1;white-space:nowrap;font-size:13px}
+  #toolkit #kit-query {max-width:none;margin:0;font-size:14px}
+  #toolkit .kit-columns {grid-template-columns:100%;grid-template-rows:auto 1fr}
+  #toolkit #kit-list {display:flex;gap:4px;padding:8px}
+  #toolkit #kit-list button {white-space:nowrap;width:auto;gap:7px;padding:8px 10px}
+  #kit-detail {padding:16px 18px 34px}
+  #toolkit h3 {font-size:21px}
+}
+@media(max-height:480px){
+  #toolkit .kit-top {padding-block:2px}
+  #toolkit .kit-bar {padding-bottom:4px}
+  #toolkit #kit-list {padding:4px}
+}

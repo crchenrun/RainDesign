@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>设计知识卡 · RainDesign</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/gallery.css">
+  <link rel="stylesheet" href="/visuals.css">
+  <link rel="stylesheet" href="/cases.css">
+  <link rel="stylesheet" href="/knowledge.css">
+  <link rel="stylesheet" href="/navigation.css">
+  <script defer src="/navigation.js"></script>
+  <script defer src="/visual-common.js"></script>
+  <script defer src="/knowledge.js"></script>
+</head>
+<body>
+  <a href="#cards" class="skip-link">跳至知识卡</a>
+  <header>
+    <a class="brand" href="/"><span class="brand-mark">R</span>RainDesign</a>
+    <div class="site-navigation"><a href="/?collection=library">全部资源</a></div>
+    <span class="local">仅本机可见</span>
+  </header>
+  <main>
+    <div class="heading">
+      <h1>设计知识卡<span class="title-spark">.</span> <em>Design Notes</em></h1>
+      <button class="button primary" id="add">＋ 新建知识卡</button>
+      <form id="search" class="search-box" role="search">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0"/></svg>
+        <input type="search" id="query" maxlength="160" autocomplete="off" placeholder="搜索原则、常见错误或来源" aria-label="搜索知识卡"><kbd>/</kbd>
+      </form>
+    </div>
+    <p class="purpose">把具体案例提炼成可复用的设计原则。确认过且来源仍有效的原则会出现在任务检索中。</p>
+    <div class="tabs" id="types" role="group" aria-label="确认状态"></div>
+    <div id="filters">
+      <select id="scene" aria-label="适用场景"></select>
+      <select id="tag" aria-label="标签"></select>
+      <button id="reset" hidden>清空筛选</button>
+      <span id="count" role="status">正在读取…</span>
+      <button id="export" class="button secondary">AI 读取预览</button>
+    </div>
+    <div id="error" class="error-panel" role="alert" hidden></div>
+    <section id="cards" aria-label="知识卡列表" tabindex="-1"></section>
+    <div class="empty-state" id="empty" hidden>
+      <h2>没有匹配的知识卡</h2><p>可以调整关键词，或在全部状态中查找。</p>
+      <button id="clear" class="button secondary">清空筛选</button>
+    </div>
+    <section id="examples" hidden>
+      <h2>从一张参考图开始</h2>
+      <p>选一条示例改写，或从<a href="/gallery">灵感画廊</a>挑图。示例不会自动存入你的知识库。</p>
+      <div id="samples"></div>
+    </section>
+  </main>
+  <dialog id="sheet" aria-labelledby="sheet-title">
+    <div class="dialog-header">
+      <h2 id="sheet-title"></h2>
+      <button id="close" class="close-button" aria-label="关闭知识卡">×</button>
+    </div>
+    <form id="editor">
+      <div class="dialog-content">
+        <div id="basis">
+          <div id="selection-fields">
+            <label class="field">来源案例<select id="source"></select></label>
+            <label class="field">步骤与参考图<select id="reference"></select></label>
+            <div id="thumbs" role="group" aria-label="选择参考图" hidden></div>
+          </div>
+          <div id="evidence"></div>
+          <button type="button" class="text-button" id="prefill">用这条参考填入草稿</button>
+        </div>
+        <div id="body">
+          <div id="details"></div>
+          <div id="fields">
+            <label class="field">标题<input name="title" required maxlength="100" placeholder="用一句话概括可复用的做法"></label>
+            <div class="field-row">
+              <label class="field">适用场景<input name="scene" required maxlength="80" placeholder="如订单筛选"></label>
+              <label class="field">标签<input name="tags" maxlength="340" placeholder="用逗号分隔，最多 10 个"></label>
+            </div>
+            <label class="field">设计原则<textarea name="principle" rows="3" required maxlength="1200" placeholder="为什么在这个场景这样做？"></textarea></label>
+            <label class="field">交互细节<textarea name="interaction" rows="2" maxlength="1200" placeholder="触发条件、状态变化、反馈和恢复"></textarea></label>
+            <label class="field">常见错误<textarea name="mistakes" rows="2" maxlength="1200" placeholder="在哪些情况下容易误用？"></textarea></label>
+            <label class="field">待验证问题<textarea name="verification" rows="2" maxlength="1200" placeholder="下一次用什么任务检验它？"></textarea></label>
+          </div>
+        </div>
+      </div>
+      <div class="dialog-footer">
+        <div role="alert" id="warning" class="error-panel" hidden></div>
+        <p id="hint"></p>
+        <button type="button" id="remove">删除</button>
+        <button type="button" class="button secondary" id="edit">编辑</button>
+        <button type="button" class="button primary" id="approve">确认原则</button>
+        <button class="button primary" id="save">保存候选</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="zoom" aria-label="查看原图"><button aria-label="收起原图"><img alt="原始参考图"></button></dialog>
+  <dialog id="preview" class="export-dialog" aria-labelledby="preview-title">
+    <div class="dialog-header">
+      <h2 id="preview-title">AI 读取预览</h2>
+      <button class="close-button" aria-label="关闭预览">×</button>
+    </div>
+    <div class="dialog-content">
+      <p>全库中已确认且依据仍有效的知识卡，忽略页面筛选。包含你填写的文字与本机引用编号，不包含原始笔记字段和图片文件。下载前请检查私人内容。</p>
+      <pre tabindex="0"></pre>
+      <a class="button primary" download="raindesign-knowledge.json" id="download">下载此份 JSON</a>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

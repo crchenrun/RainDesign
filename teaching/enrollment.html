@@ -1,0 +1,55 @@
+<section id="enrollment">
+  <div class="line"><span class="meta">项目 03　/　工作坊报名　·　模拟实训</span><button class="dark" id="en-export">导出交接单 ↓</button></div>
+  <h2 id="en-title"></h2><p id="en-brief"></p>
+  <nav id="en-steps" aria-label="报名设计步骤"></nav>
+  <div class="en-grid">
+    <div id="en-task">
+      <small id="en-label"></small>
+      <h3 id="en-heading"></h3>
+      <p id="en-taskText"></p>
+      <details id="en-guide"><summary>业务规则与画板说明</summary><div id="en-rules"></div><h4>Figma 画板练习</h4><div id="en-frames"></div></details>
+      <details id="en-instruction"><summary>本步提示词与输入材料</summary><p id="en-prompt"></p><button class="dark" id="en-copy">复制</button><small>只复制题面、提示词与模拟记录，最后一步附 Skill 正文。作答不会自动发给 AI。</small></details>
+      <div class="line" id="en-links"></div>
+    </div>
+    <div id="en-studio">
+      <div class="line">
+        <label>测试场景<select id="en-case"></select></label>
+        <label>界面版本<select id="en-version"></select></label>
+        <button id="en-restart" class="light">重新演练</button>
+      </div>
+      <small id="en-input"></small>
+      <small id="en-coverage" aria-live="polite"></small>
+      <div class="en-phone">
+        <div class="en-cover">
+          <div>DESIGN STUDIO　/　03</div>
+          <strong>界面动效工作坊</strong>
+          <span>小班实践　·　线上直播</span>
+        </div>
+        <div class="en-sheet">
+          <div class="line"><b id="en-view">选择场次</b><button id="en-mine">我的报名 →</button></div>
+          <div id="en-slots" role="group" aria-label="场次选择">
+            <button id="en-am" aria-pressed="false"><span>上午场<small>10:00–11:30</small></span><span id="en-amInfo"></span></button>
+            <button id="en-pm" aria-pressed="false"><span>下午场<small>14:00–15:30</small></span><span id="en-pmInfo"></span></button>
+          </div>
+          <div id="en-notice" role="status" tabindex="-1"></div>
+          <button id="en-submit" disabled>请选择场次</button>
+        </div>
+      </div>
+      <div class="line"><small id="en-count"></small><button id="en-measure">测量当前布局</button></div>
+      <small id="en-size" aria-live="polite"></small>
+    </div>
+    <div id="en-work">
+      <div class="line"><b id="en-output"></b><small id="en-progress"></small></div>
+      <label for="en-answer" id="en-question"></label>
+      <textarea id="en-answer" rows="3" placeholder="写下你的方案、依据和仍需验证的部分"></textarea>
+      <details id="en-sample"><summary>参考答案与检查点</summary><p id="en-example"></p><p id="en-check"></p></details>
+      <div class="line"><button id="en-prev" class="light">← 上一步</button><button id="en-next" class="dark">下一步 →</button></div>
+    </div>
+  </div>
+  <section id="en-log">
+    <div class="line"><h3>交接记录</h3><small>切换场景或版本开始新一轮。作答和记录仅保留到刷新或关闭。</small></div>
+    <p id="en-latest" role="status"></p>
+    <details><summary>查看各轮操作与测试预期</summary><h4>路径核对</h4><p>按实际场次、结果、提交次数和回查记录判断。是否成功拦截连点、体验是否更好，仍需单独验证。</p><div id="en-paths"></div><h4>操作记录 · 最近一轮在前</h4><div id="en-records"></div><h4>对照用例</h4><ol id="en-cases"></ol></details>
+    <div class="line"><small id="en-basis"></small><button class="dark" id="en-save">导出交接单 ↓</button></div>
+  </section>
+</section>

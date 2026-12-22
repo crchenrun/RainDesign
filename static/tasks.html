@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>设计任务检索 · RainDesign</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/gallery.css">
+  <link rel="stylesheet" href="/visuals.css">
+  <link rel="stylesheet" href="/tasks.css">
+  <link rel="stylesheet" href="/projects.css">
+  <link rel="stylesheet" href="/navigation.css">
+  <script defer src="/navigation.js"></script>
+  <script defer src="/visual-common.js"></script>
+  <script defer src="/lesson-guide.js"></script>
+  <script defer src="/projects.js"></script>
+  <script defer src="/tasks.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#query">跳至任务输入框</a>
+  <header>
+    <a class="brand" href="/"><span class="brand-mark">R</span>RainDesign</a>
+    <div class="site-navigation"><a href="/?collection=library">全部资源</a></div>
+    <span class="local">仅本机可见</span>
+  </header>
+  <main>
+    <p id="error" role="alert" class="error-panel" hidden></p>
+    <aside id="lesson-brief" hidden><a></a><span></span></aside>
+    <section id="workspace" hidden>
+      <div class="heading">
+        <h1 id="workspace-title" tabindex="-1">任务工作台</h1>
+        <a class="button primary" href="/tasks">新建任务</a>
+      </div>
+      <div id="project-index">
+        <div class="project-filters">
+          <input type="search" id="project-filter" aria-label="搜索任务名称或原检索词" placeholder="搜索任务名称或原检索词" autocomplete="off">
+          <select id="stage-filter" aria-label="按任务状态筛选">
+            <option value="">全部状态</option><option value="active">进行中</option><option value="review">待验证</option><option value="archived">已归档</option>
+          </select>
+        </div>
+        <div id="project-list"></div>
+      </div>
+      <div id="project-detail" hidden>
+        <a href="/projects" class="back-projects">← 全部任务</a>
+        <button id="jump-notes">编辑设计记录 ↓</button>
+        <div class="desk">
+          <section>
+            <div class="desk-head"><h2>项目参考 <small id="ref-count"></small></h2>
+              <a class="button secondary" id="supplement">补充参考</a>
+              <button id="project-preview" class="button primary">预览参考包</button>
+            </div>
+            <p id="original-task"></p>
+            <p id="invalid-refs" role="status" hidden></p>
+            <div id="project-refs"></div>
+          </section>
+          <form id="project-editor">
+            <div class="desk-head"><h2>设计记录</h2>
+              <select id="project-stage" aria-label="任务状态">
+                <option value="active">进行中</option><option value="review">待验证</option><option value="archived">已归档</option>
+              </select>
+            </div>
+            <label>任务名称<input id="project-title" maxlength="160" required></label>
+            <label>设计决策<textarea id="decision" rows="5" maxlength="1200" placeholder="决定怎么做？为什么选这个方案？"></textarea></label>
+            <label>待验证问题<textarea id="questions" rows="4" maxlength="1200" placeholder="还有哪些状态、边界或假设需要验证？"></textarea></label>
+            <p id="save-hint" role="status"></p>
+            <div class="desk-head">
+              <button type="button" id="undo-project" class="text-button" disabled>撤销修改</button>
+              <button class="button primary" id="update-project" disabled>保存修改</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <section id="empty-examples" hidden>
+        <h2>试试这些设计任务</h2>
+      </section>
+    </section>
+    <section id="search-view" hidden>
+    <div class="heading">
+      <h1>设计任务检索 <em>Design Brief</em></h1>
+      <button id="restart" class="text-button" hidden>换个任务</button>
+      <a id="work-link" href="/projects">任务工作台</a>
+    </div>
+    <form id="lookup" role="search">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0"/></svg>
+      <input type="search" id="query" maxlength="160" required autocomplete="off" aria-label="描述设计任务" placeholder="我要设计一个 B 端订单退款后台">
+      <kbd>/</kbd>
+      <button id="submit" class="button primary" disabled>找参考</button>
+    </form>
+    <div id="options">
+      <span id="notice" role="status">输入设计需求，自动整理参考图、案例、收藏网站和已确认原则。</span>
+      <label><input id="strict" type="checkbox">只看全部直接命中</label>
+    </div>
+    <section id="start">
+      <h2>从一个任务开始</h2>
+      <div id="examples" class="grid"></div>
+      <p>也可以描述想要的风格，例如<button id="try">简洁的 SaaS 官网，不要插画 ↗</button></p>
+    </section>
+    <div id="output" hidden>
+      <div class="term-bar"><div id="terms"></div><button id="save-search" class="button secondary">保存为任务</button></div>
+      <div class="tabs" id="groups" role="group" aria-label="参考类型"></div>
+      <section id="recommendations" aria-labelledby="rec-heading" hidden>
+        <div class="rec-header">
+          <h2 id="rec-heading">推荐清单</h2>
+          <span id="rec-count"></span>
+          <button id="rec-toggle" aria-expanded="true" aria-controls="rec-content">收起</button>
+        </div>
+        <div id="rec-content">
+          <p id="rec-gaps" role="status"></p>
+          <div id="rec-layout">
+            <div id="rec-list" role="group" aria-label="推荐顺序"></div>
+            <div id="rec-detail" aria-live="polite"></div>
+          </div>
+          <div id="rec-bottom">
+            <button id="rec-add" class="button primary">选入整份清单</button>
+            <button id="rec-reset" hidden>还原推荐</button>
+            <small>按命中词和资料类型挑选 · 不自动保存</small>
+          </div>
+        </div>
+      </section>
+      <div id="results" tabindex="-1"></div>
+    </div>
+    <div id="tray" hidden>
+      <button id="clear" class="text-button">清空选择</button>
+      <span id="picked" role="status"></span>
+      <button class="button secondary" id="save-picks">存入任务</button>
+      <button class="button primary" id="review">预览参考包</button>
+    </div>
+    </section>
+  </main>
+  <dialog id="store-project" aria-labelledby="store-title">
+    <form id="store-form">
+      <div class="dialog-header">
+        <h2 id="store-title">存入任务</h2>
+        <button type="button" class="close-button" id="cancel-store" aria-label="取消">×</button>
+      </div>
+      <div class="dialog-content">
+        <p id="store-brief"></p>
+        <label>保存到<select id="store-existing"></select></label>
+        <label id="store-name-field">任务名称<input id="store-name" maxlength="160" required></label>
+        <p id="store-hint"></p>
+        <p class="error-panel" id="store-error" role="alert" hidden></p>
+      </div>
+      <div class="dialog-footer"><button class="button primary" id="store-confirm" disabled>保存并打开</button></div>
+    </form>
+  </dialog>
+  <dialog id="package" aria-labelledby="package-title">
+    <div class="dialog-header">
+      <h2 id="package-title">设计参考包</h2>
+      <button class="close-button" id="close" aria-label="关闭参考包">×</button>
+    </div>
+    <div class="dialog-content">
+      <p id="brief"></p>
+      <div id="selection-list"></div>
+      <details id="guide" hidden><summary>逐项查看借鉴点</summary><ol></ol></details>
+      <details id="coverage" hidden>
+        <summary></summary>
+        <table aria-label="各检索词对应的参考序号">
+          <thead><tr><th>检索词</th><th>直接命中</th><th>关联参考</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </details>
+      <div id="privacy">
+        <label><input id="urls" type="checkbox">包含所选网站的完整网址</label>
+        <label><input id="pictures" type="checkbox">附带选中的原图，下载 ZIP</label>
+        <label id="notes-option" hidden><input id="include-notes" type="checkbox">附带设计决策和待验证问题</label>
+      </div>
+      <p>任务描述、标题、匹配词和已确认原则可能包含私人内容。网址可能带有访问参数。请先检查下方文件内容，下载仅保存在本机。</p>
+      <div id="issue" role="alert" class="error-panel" hidden></div>
+      <details id="raw"><summary>查看完整 JSON</summary><pre tabindex="0"></pre></details>
+    </div>
+    <div class="dialog-footer">
+      <p role="status" id="summary"></p>
+      <button class="button secondary" id="refresh">重新预览</button>
+      <button class="button primary" id="download" disabled>下载 JSON</button>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

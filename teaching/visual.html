@@ -1,0 +1,42 @@
+<section id="visual-lab">
+  <div class="line"><span class="meta">项目 04　/　AI 视觉设计</span><button id="vis-export">导出评审单 ↓</button></div>
+  <h2 id="vis-title"></h2>
+  <p id="vis-brief"></p>
+  <nav id="vis-steps" aria-label="视觉设计步骤"></nav>
+  <div class="vis-grid">
+    <div id="vis-board">
+      <div class="line">
+        <strong id="vis-variable"></strong>
+        <div class="vis-controls">
+          <button id="vis-art" aria-pressed="false" hidden>隐藏排字</button>
+          <button id="vis-small" aria-pressed="false">缩略图</button>
+          <button id="vis-gray" aria-pressed="false">灰度</button>
+        </div>
+      </div>
+      <div id="vis-pair"></div>
+      <div class="line">
+        <small id="vis-size"></small>
+        <button id="vis-save" disabled>下载所选 SVG ↓</button>
+      </div>
+      <small>点击样稿选 A 或 B。每步单独比较，灰度与缩略图仅用于观察。下载保留原色和原始比例。</small>
+    </div>
+    <div id="vis-work">
+      <div class="line"><span id="vis-output"></span><small id="vis-count" role="status"></small></div>
+      <h3 id="vis-question"></h3>
+      <p id="vis-task"></p>
+      <label for="vis-answer">我的取舍与复测</label>
+      <textarea id="vis-answer" rows="3" placeholder="我看到… 所以保留… 只改… 如果观察到… 我会调整判断。"></textarea>
+      <div class="vis-controls">
+        <button id="vis-record">记录本次对照</button>
+        <button id="vis-next">下一步 →</button>
+      </div>
+      <small id="vis-status" role="status"></small>
+      <details id="vis-image" hidden><summary>直接试用无字底图提示词</summary><p id="vis-image-text"></p><button id="vis-copy-image">复制生图提示词</button></details>
+      <details id="vis-hint"><summary>看要求与验收方法</summary><div id="vis-rules"></div><p id="vis-check"></p></details>
+      <details id="vis-ask"><summary>这一步怎么问 AI</summary><p id="vis-prompt"></p><button id="vis-copy">复制题面与提示词</button></details>
+      <details id="vis-sample"><summary>做完再看示例</summary><p id="vis-example"></p></details>
+      <div id="vis-kit"></div>
+    </div>
+  </div>
+  <p class="vis-note">样稿是课堂绘制的静态示意。页面不调用生图服务。请在刷新前导出，未完成的步骤也会保留在评审单里。</p>
+</section>

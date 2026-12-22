@@ -1,0 +1,58 @@
+#try-garden {margin-left:18px}
+#story:has(#garden-editor:not([hidden])) .spread {grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+#story:has(#garden-editor:not([hidden])) #actions {flex-wrap:wrap;gap:4px}
+#garden-editor {font-size:14px;color:#444;line-height:1.75}
+#garden-editor :is(button,select,input,textarea) {border-radius:9px;padding:10px 12px;font:inherit;color:var(--ink)}
+#garden-editor :is(select,input,textarea) {width:100%;min-width:0;resize:vertical;background:white;border:1px solid #ddd;line-height:1.6}
+#garden-editor button {background:var(--paper);font-size:13px}
+#garden-editor button:hover {background:var(--tint)}
+#garden-editor button.continue {display:block;width:100%;font-size:14px;font-weight:600;background:var(--ink);color:white;margin:14px 0 12px}
+#garden-editor button.continue:hover {background:#333}
+#garden-editor label {display:grid;min-width:0;gap:5px;margin-top:13px}
+#garden-editor summary {cursor:pointer;color:#374d98}
+#garden-editor details textarea {margin:8px 0}
+#garden-status {color:#326931;margin:10px 0}
+#garden-editor .garden-pair {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px}
+#garden-intent {display:flex;gap:4px;margin:20px 0 12px}
+#garden-intent button {flex:1;padding-inline:3px;color:#555}
+#garden-intent [aria-pressed=true] {color:#1a211e;background:#e1edda}
+#garden-editor #garden-preview-link {display:none}
+#garden-prompt {margin-bottom:7px}
+.garden-stage {display:grid;place-items:center;min-height:530px;padding:32px 14px;border-radius:15px;scroll-margin-top:60px;background:radial-gradient(ellipse at 70% 80%,#afc7a5,#e4ead8)}
+.garden-poster {width:min(100%,338px)}
+.garden-poster svg {width:100%;height:auto;display:block;box-shadow:0 17px 40px #23442a40}
+.standalone {margin:0;padding:5vh 12px;background:#dde6d6}
+.workshop-view {width:min(100%,354px);margin:auto;color-scheme:light}
+.workshop-page,.workshop-page * {box-sizing:border-box}
+.workshop-page {color:#163f34;background:#fff8e7;border-radius:20px;box-shadow:0 17px 40px #23442a38;padding:19px;font:500 14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;overflow-wrap:anywhere}
+.workshop-page header,.workshop-slot {display:flex;justify-content:space-between;gap:12px;align-items:center}
+.workshop-page header {margin-bottom:14px}
+.workshop-page small {font-size:12px}
+.workshop-page .paper-flower svg {width:100%;display:block;overflow:hidden;border-radius:12px}
+.workshop-page h2 {font-size:25px;font-weight:750;line-height:1.28;margin:15px 0 6px}
+.workshop-length {margin:0 0 14px;font-size:13px}
+.workshop-slot {border-top:1px solid #829684;padding-top:12px;font-size:18px}
+.workshop-slot b {flex:none;font-size:14px}
+.workshop-note {font-size:13px;margin:6px 0 14px}
+.workshop-page .workshop-action {background:#fa6436;color:#211c0e;border:none;line-height:1.5;font-family:inherit;font-size:17px;font-weight:650;width:100%;border-radius:12px;padding:13px;cursor:pointer}
+.workshop-page[data-palette="鸢尾紫"] .workshop-action {color:white;background:#6458c5}
+.workshop-page[data-palette="玫瑰红"] .workshop-action {color:white;background:#bd3657}
+.workshop-page button:focus-visible {outline:2px solid #163f34;outline-offset:3px}
+.workshop-page footer {text-align:center;color:#50665d;font-size:12px;margin-top:12px}
+@media(max-width:880px) {
+  #story:has(#garden-editor:not([hidden])) .spread {display:flex;flex-direction:column;gap:12px}
+  #story:has(#garden-editor:not([hidden])) .spread>* {width:100%}
+  #story:has(#garden-editor:not([hidden]) #garden-design[hidden]) article {order:-1}
+  #garden-editor #garden-preview-link {display:block}
+  .garden-stage {min-height:0;padding:15px 10px}
+  .workshop-page {padding:15px}
+  .workshop-page h2 {font-size:21px}
+}
+@media(max-width:760px) {
+}
+@media(max-width:360px) {
+  #story:has(#garden-editor:not([hidden])) {padding-inline:10px}
+  #garden-editor .garden-pair {gap:6px}
+  #garden-editor button {padding-inline:6px}
+  #try-garden {margin-left:10px}
+}

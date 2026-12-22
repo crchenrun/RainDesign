@@ -1,0 +1,31 @@
+{
+  "name": "raindesign-boardui",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "boardui": "node boardui.mjs",
+    "ui:add": "node boardui.mjs add --yes",
+    "postui:add": "npm run check",
+    "typecheck": "tsc --noEmit",
+    "dev": "node watch.mjs",
+    "build": "node build.mjs",
+    "check": "npm run typecheck && npm run build && cd .. && RD_CAPTURE=0 node tests/run-browser.mjs boardui"
+  },
+  "dependencies": {
+    "@remixicon/react": "^4.9.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "react": "19.3.1",
+    "react-aria-components": "^1.23.0",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "4.3.5"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "boardui": "0.5.13",
+    "esbuild": "0.28.2",
+    "postcss": "8.5.35",
+    "typescript": "5.9.3"
+  }
+}

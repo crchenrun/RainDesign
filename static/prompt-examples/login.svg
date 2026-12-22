@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" fill="#191919" font-size="20">
+<rect width="1200" height="800" fill="#fff"/>
+<defs><filter id="paper"><feTurbulence baseFrequency=".63" numOctaves="3" stitchTiles="stitch" type="fractalNoise"/><feColorMatrix type="saturate" values="0"/></filter>
+<linearGradient id="card" x2=".4" y2="1"><stop stop-color="#fff8d8"/><stop offset="1" stop-color="#ffab4a"/></linearGradient>
+<clipPath id="frame"><rect x="20" y="20" width="568" height="760" rx="23"/></clipPath></defs>
+<g clip-path="url(#frame)">
+<rect x="20" y="20" width="568" height="760" fill="#cedbff" rx="0" />
+<circle cx="460" cy="289" r="83" fill="#ffef92"/>
+<path d="M20 443 Q286 322 592 521V800H20Z" fill="#8ea5ff"/>
+<path d="M20 602 Q269 434 599 418V800H20Z" fill="#536eee"/>
+<g transform="translate(278 447) rotate(-15)">
+<rect x="-130" y="-78" width="282" height="235" fill="#26338c" rx="21" />
+<rect x="-130" y="-93" width="137" height="126" fill="#26338c" rx="22" />
+<path d="M-92-59H130L158 135H-80Z" fill="#f9caca"/>
+<g transform="rotate(21)">
+<rect x="-78" y="-182" width="187" height="287" fill="white" rx="8" />
+<rect x="-56" y="-156" width="143" height="94" fill="#c1d4ff" rx="7" />
+<circle cx="14" cy="-109" r="32" fill="#ff7541"/>
+<path d="M-52-32h136M-52-9h85" stroke="#222" stroke-width="6"/></g>
+<path d="M-115-13H175Q193-13 187 9L160 137Q155 157 135 157H-119Q-139 157-136 135Z" fill="url(#card)"/>
+<circle cx="3" cy="46" r="6"/><circle cx="45" cy="46" r="6"/><path stroke="#222" stroke-width="5" d="M-7 69q28 34 57 0" fill="none"/>
+</g>
+<path d="M110 270q1 40 37 41-38 4-39 43-2-40-38-42 37-4 40-42M493 551q5 63 60 66-55 4-60 65-6-61-58-65 51-5 58-66" fill="#fff"/>
+<rect x="20" y="20" width="568" height="760" fill="#fff" rx="0" filter="url(#paper)" opacity=".13"/>
+<text x="64" y="86" font-size="33" font-weight="750" fill="#243183" >Pocket.</text>
+<text x="63" y="696" font-size="37" font-weight="650" fill="white" >把好点子装进口袋。</text><text x="65" y="736" font-size="18" font-weight="450" fill="white" >随时收藏，在任何设备上找到灵感。</text>
+</g>
+<text x="701" y="156" font-size="42" font-weight="650" >欢迎回来</text>
+<text x="702" y="203" font-size="18" font-weight="400" fill="#65656e" >第一次使用 Pocket？</text><text x="880" y="203" font-size="18" font-weight="550" fill="#4057c5" >免费注册</text>
+<text x="701" y="280" font-size="18" font-weight="550" >邮箱地址</text>
+<rect x="700" y="299" width="394" height="58" fill="#fff" rx="10" stroke="#ced0da" stroke-width="2"/><text x="720" y="336" font-size="19" font-weight="400" >lin@example.com</text>
+<text x="701" y="406" font-size="18" font-weight="550" >密码</text><text x="1014" y="406" font-size="16" font-weight="500" fill="#4057c5" >忘记密码？</text>
+<rect x="700" y="425" width="394" height="58" fill="white" rx="10" stroke="#e06a60" stroke-width="2"/>
+<text x="720" y="464" font-size="23" font-weight="400" >• • • • • •</text>
+<text x="701" y="511" font-size="16" font-weight="450" fill="#ba3432" >密码至少需要 8 位</text>
+<rect x="700" y="554" width="394" height="60" fill="#374cca" rx="11" />
+<text x="875" y="592" font-size="21" font-weight="600" fill="#fff" >登录</text>
+<rect x="700" y="648" width="394" height="58" fill="white" rx="10" stroke="#d9dce4" stroke-width="2"/>
+<text x="803" y="685" font-size="19" font-weight="550" >G    使用 Google 登录</text>
+</svg>

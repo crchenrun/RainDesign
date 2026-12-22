@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>RainDesign · 用 AI 做完一次产品设计</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#192821;font:16px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}button,input,select{font:inherit;color:inherit;max-width:100%}button,a{cursor:pointer}button{border:0;background:transparent;padding:0;text-align:left}button:hover,a{color:#196949}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #e37341;outline-offset:3px}header,main,footer{width:min(1180px,92%);margin:auto}header,.line,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{height:72px;border-bottom:1px solid #b4bcb5}header b{font-size:21px;letter-spacing:-.7px}.dot{display:inline-block;background:#e76034;width:14px;height:14px;border-radius:50%;margin-right:8px}small,.meta,#count{font-size:13px;color:#59695d}.meta{letter-spacing:1px;font-weight:600}h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,5.2vw,72px);letter-spacing:-.055em;line-height:1.16;margin:11px 0 18px}h2{font-size:clamp(25px,3vw,38px);line-height:1.3;letter-spacing:-.03em;margin:10px 0 20px}h3{font-size:15px;margin:18px 0 5px}#hero{display:grid;grid-template-columns:1.5fr 1fr;gap:5%;align-items:center;padding:38px 0 34px}#hero p{max-width:620px;color:#4c5c51}#paths button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:10px 2px;border-bottom:1px solid #c7cfc7;font-size:15px;font-weight:600}#paths button:after{content:'↗';color:#bc4722}#paths button.active{color:#b84320}#route{border-top:1px solid #adb9b0;padding:12px 0}#route button{font-size:14px;text-decoration:underline}#learn{display:grid;grid-template-columns:31% 1fr;gap:5%;border-top:2px solid #192821;padding:24px 0 42px}aside{border-right:1px solid #d3dad3;padding-right:22px;min-width:0}article{min-width:0}#menu{max-height:775px;overflow:auto;padding:2px}input,select{border:1px solid #bcc6be;border-radius:6px;background:#fffefa;padding:8px 11px;font-size:14px}input{width:100%}#menu button{display:flex;gap:12px;width:100%;padding:9px 10px;border-radius:5px;line-height:1.5;font-size:14px;margin:2px 0}#menu span{font:13px/1.7 monospace;opacity:.8}#menu button.active,.dark{background:#174b3a;color:white}#menu .meta{margin:15px 8px 5px;color:#63766b}details{border-block:1px solid #d4dad2;padding:12px 0;margin:20px 0;font-size:15px}summary{cursor:pointer;font-weight:600}details p{margin-top:10px}.prompt{padding:20px 23px;background:#e6eee8;border-radius:9px;margin:24px 0 16px}.prompt p{margin-top:12px;white-space:pre-wrap}.dark,.light{padding:8px 15px;border-radius:6px;font-size:14px;font-weight:550}.dark:hover{color:white;background:#286952}.light{border:1px solid #adbbaf;background:#fffefa}.dark:disabled,.light:disabled{cursor:default;opacity:.45}.hint{border-left:3px solid #e76034;padding-left:15px;margin:24px 0}.hint h3{color:#a83c1d}.nav{border-top:1px solid #c6cfc6;padding-top:20px;margin-top:25px}#lab{padding:25px 0 38px;border-top:2px solid;display:grid;grid-template-columns:31% 1fr;gap:5%}#lab h2{font-size:30px}.panel{background:white;border:1px solid #ccd4cc;border-radius:10px;padding:22px}.row{justify-content:start;margin-bottom:15px}#msg{background:#faf2e8;padding:12px 15px;border-radius:5px;margin:14px 0;font-size:15px}label{font-size:14px}footer{border-top:1px solid #b4bcb5;padding:18px 0 36px;font-size:13px;color:#586c60}#lib{border-top:2px solid;padding:32px 0}#hits>div{padding:13px 0;border-bottom:1px solid #c4cec5;overflow-wrap:anywhere}#hits a{display:block;font-weight:550;text-decoration:none}#hits small{display:block}.wide{flex:1;min-width:180px}#lib .row{margin-top:18px}#lab p,#lib p{font-size:15px}section{scroll-margin-top:16px}#caseText{font-size:14px}#next{margin-left:auto}
+@media(max-width:760px){header{height:auto;min-height:68px}header b{font-size:18px}#hero,#learn,#lab{grid-template-columns:1fr;gap:24px}#hero{padding:26px 0}aside{border:none;padding:0}#menu{max-height:175px}#learn{padding-top:16px}.prompt,.panel{padding:15px}.line{gap:8px}#tools{max-width:100%}.meta{letter-spacing:0}#lab h2{font-size:25px}}
+__PROJECT_STYLE__
+__ENROLLMENT_STYLE__
+__TOOLKIT_STYLE__
+__VISUAL_STYLE__
+__REVISION_STYLE__
+__JUDGMENT_STYLE__
+</style>
+<header><b><i class="dot"></i>RainDesign</b><div class="row" style="margin:0"><a href="#learn">练习卡</a><a href="#lab">模拟指派</a><a href="#project">收藏搜索实战</a>__PRIVATE_NAV__</div></header>
+<main>
+<section id="hero"><div><span class="meta">AI 产品设计实训　/　01　业务后台</span><h1>用 AI 做完一次<br>产品设计</h1><p>从一句“做个风险看板”出发，交付一个能分配负责人、能处理超时、能让同事复查的原型。选一条路线，或按顺序做完 20 个练习。</p></div><div id="paths"></div></section>
+<a href="#project" class="jump"><span>项目 02　／　收藏搜索</span><b>把 6 条收藏整理成 3 个搜索结果，如何保留每条推荐理由？</b><span>开始实战 ↓</span></a>
+<a href="#enrollment" class="jump"><span>项目 03　／　工作坊报名</span><b>只剩一个名额，我报上了吗？从一句需求到设计交接单</b><span>开始实战 ↓</span></a>
+<a href="#visual-lab" class="jump"><span>项目 04　／　视觉设计</span><b>纸上花园 · 一朵剪纸花，怎样从海报走到手机报名页？</b><span>对照两稿 ↓</span></a>
+<a href="#revision-lab" class="jump"><span>项目 05　／　图文改稿</span><b>封面通过了，为什么正文还要重画？</b><span>对照三版 ↓</span></a>
+<a href="#tide-lab" class="jump"><span>看图练习　／　审美判断</span><b>同一场展，哪一行字该放大？</b><span>换个场景选稿 ↓</span></a>
+<section class="line" id="route"><span id="track"></span><button id="all">查看全部练习</button></section>
+<section id="learn">
+<aside><input type="search" id="search" aria-label="搜索练习" placeholder="搜索练习、工具或提示词"><div id="menu"></div></aside>
+<article id="lesson"><div class="meta" id="step"></div><h2 id="title"></h2><p id="method"></p>
+<details><summary>查看本次任务与模拟数据</summary><p id="caseText"></p></details>
+<div class="line"><small id="tools"></small><b id="deliver"></b></div>
+<div class="prompt"><div class="line"><b>交给 AI 的任务</b><button class="dark" id="copy">复制题面和提示词</button></div><p id="prompt"></p></div>
+<details id="answer"><summary>做完再看参考答案</summary><p id="example"></p></details>
+<div class="hint"><h3>设计师把关</h3><p id="check"></p></div>
+<div class="line nav"><button id="prev" class="light">← 上一题</button><small id="count"></small><button class="dark" id="next">下一题 →</button></div>
+</article></section>
+__LAB_PANEL__
+__PROJECT_PANEL__
+__ENROLLMENT_PANEL__
+__VISUAL_PANEL__
+__REVISION_PANEL__
+<section id="tide-lab"><h2>同一场展，哪一行字该放大？</h2>
+<div class="tide-columns"><div id="tide-preview"></div><div>
+<div id="tide-method"></div>
+<details><summary>把我的判断交给 AI 复核</summary><p id="tide-prompt"></p><button id="tide-copy">复制题面与提示词</button></details>
+<div id="tide-kit"></div></div></div></section>
+__PRIVATE_PANEL__
+</main>
+<footer><span>RainDesign　/　模拟练习 · 不含真实客户数据</span><span>学习材料 v7　·　2026.12</span></footer>
+<script>
+__TOOLKIT_SCRIPT__
+const course=__LESSONS__;
+const get=id=>document.getElementById(id);
+const put=(id,value)=>get(id).textContent=value;
+const make=(tag,text)=>{const element=document.createElement(tag);element.textContent=text;return element};
+let route='',current=course.cards[0],visible=course.cards;
+const display=number=>String(number).padStart(2,'0');
+const library=createToolkit(course,(group,number)=>{
+ if(group==='L'){
+  choose('');
+  selectCard(course.cards[number-1],true);
+ }else{
+  const steps=get({Q:'steps',E:'en-steps',V:'vis-steps',R:'rev-steps',J:'tide-steps'}[group]);
+  steps.children[number-1].click();
+  steps.scrollIntoView({block:'start'});
+ }
+});
+library.entry(get('route'));
+const lessonResources=library.entry(get('lesson').querySelector('.prompt'),'L01');
+const searchResources=library.entry(get('task'),'Q01');
+const enrollmentResources=library.entry(get('en-task'),'E01');
+library.entry(get('lab').firstElementChild,'L09');
+function selectCard(card,move=false){
+ current=card;
+ lessonResources('L'+display(card.id));
+ const position=visible.indexOf(card);
+ put('step',display(card.id)+'　/　'+card.stage);
+ for(const key of ['title','method','prompt','check','example'])put(key,card[key]);
+ put('caseText',card.context);put('tools','可用工具　'+card.tools);put('deliver','交付　'+card.output);
+ put('copy','复制题面和提示词');get('answer').open=false;
+ put('count',(position+1)+' / '+visible.length);
+ get('prev').disabled=position<=0;
+ put('next',position===visible.length-1?'进入模拟练习 ↓':'下一题 →');
+ for(const button of get('menu').querySelectorAll('button'))button.classList.toggle('active',Number(button.value)===card.id);
+ const active=get('menu').querySelector('.active');
+ if(active){const area=get('menu');area.scrollTop+=active.getBoundingClientRect().top-area.getBoundingClientRect().top-65}
+ if(move)get('lesson').scrollIntoView({block:'start'});
+}
+function refresh(){
+ const query=get('search').value.toLowerCase().trim().split(/\s+/);
+ visible=(route?course.routes[route].map(id=>course.cards[id-1]):course.cards).filter(card=>query.every(term=>[card.title,card.stage,card.tools,card.output,card.prompt,card.method,card.check,card.example].join(' ').toLowerCase().includes(term)));
+ put('track',(route||'全部练习')+'　·　'+visible.length+' 题');
+ get('menu').replaceChildren();get('lesson').hidden=!visible.length;
+ let last='';
+ for(const card of visible){
+  if(card.stage!==last){last=card.stage;const label=make('div',last);label.className='meta';get('menu').append(label)}
+  const button=make('button','');button.value=card.id;button.append(make('span',display(card.id)),card.title);
+  button.onclick=()=>selectCard(card,true);get('menu').append(button)
+ }
+ if(visible.length)selectCard(visible[0]);else put('menu','没有匹配的练习，试试“超时”或“原型”。');
+ for(const button of get('paths').children)button.classList.toggle('active',button.textContent===route)
+}
+function choose(name){route=name;get('search').value='';refresh();get('route').scrollIntoView()}
+for(const name of Object.keys(course.routes)){const button=make('button',name);button.onclick=()=>choose(name);get('paths').append(button)}
+get('all').onclick=()=>choose('');get('search').oninput=refresh;
+get('prev').onclick=()=>selectCard(visible[visible.indexOf(current)-1],true);
+get('next').onclick=()=>{const next=visible[visible.indexOf(current)+1];if(next)selectCard(next,true);else get('lab').scrollIntoView()};
+async function copyText(id,content){
+ try{await navigator.clipboard.writeText(content);put(id,'已复制')}catch{
+ const area=document.createElement('textarea');area.value=content;area.readOnly=true;area.setAttribute('aria-label','手动复制内容');get(id).after(area);area.select();
+ put(id,'请手动复制选区');area.onblur=()=>area.remove()
+ }}
+get('copy').onclick=()=>copyText('copy',current.context+'\n\n'+current.prompt+(current.id>=19?'\n\n'+course.skill:''));
+refresh();
+__LAB_SCRIPT__
+__PROJECT_SCRIPT__
+setupProject(course.project,card=>{choose('');selectCard(card,true)},{onStep:index=>searchResources('Q'+display(index+1))});
+__ENROLLMENT_SCRIPT__
+setupEnrollment(course,card=>{choose('');selectCard(card,true)},{onStep:index=>enrollmentResources('E'+display(index+1))});
+__VISUAL_SCRIPT__
+setupVisual(course,library);
+__REVISION_SCRIPT__
+setupRevision(course,library);
+__JUDGMENT_SCRIPT__
+const tideKit=library.entry(get('tide-kit'),'J01');
+setupJudgment(course.judgment,get('tide-preview'),get('tide-method'),(text,index)=>{
+ put('tide-prompt',text);
+ put('tide-copy','复制题面与提示词');
+ tideKit('J'+display(index+1));
+});
+get('tide-copy').onclick=()=>copyText('tide-copy',get('tide-prompt').textContent);
+__PRIVATE_SCRIPT__
+</script></html>

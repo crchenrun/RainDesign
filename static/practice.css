@@ -1,0 +1,48 @@
+#exercise {max-width:1180px;margin:0 auto;padding:0 10px 40px 0;line-height:1.65}
+#exercise .line,#exercise .row {display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px}
+#exercise .line {justify-content:space-between}
+#exercise .practice-head {margin:14px 0 26px;font-size:13px}
+#exercise .tabs a {border-bottom:2px solid transparent}
+#exercise .tabs a[aria-current] {color:#151515;border-color:currentColor}
+#exercise a:hover {text-decoration:underline;text-underline-offset:4px}
+#exercise .meta,#exercise small {color:#646464;font-size:13px}
+#exercise h2 {font-size:clamp(24px,2.4vw,34px);font-weight:620;line-height:1.36;letter-spacing:-.04em;margin:10px 0}
+#exercise p {margin:6px 0 12px;color:#444;line-height:1.8}
+#exercise .panel {padding:20px;border:1px solid #dfdfdf;border-radius:14px;background:white;box-shadow:0 6px 24px #1111}
+#exercise .dark,#exercise .light {border-radius:7px;padding:8px 14px;font-size:13px}
+#exercise .dark {color:white;background:#181818}
+#exercise .light {background:#f2f2f2}
+#exercise summary {cursor:pointer}
+#exercise :is(select,input) {border:1px solid #ddd;border-radius:7px;padding:8px 10px;font-size:14px;max-width:100%}
+#lab {display:grid;grid-template-columns:1fr 1.15fr;gap:6%;align-items:center;margin:60px 0}
+#lab>div:first-child p {font-size:15px}
+#lab a {text-decoration:underline;text-underline-offset:4px}
+#lab .line {border-top:1px solid #eee;padding-top:18px;margin-top:20px}
+#lab .row {margin:16px 0}
+#lab #msg {background:#f4f4f6;padding:12px;border-radius:8px}
+#project {border:0;padding:0}
+#project .workspace {padding:0;margin:0;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}
+#project .nav {border-top:1px solid #eee;padding-top:20px;margin:24px 0 16px}
+#steps {scroll-margin-top:20px;color:#333}
+#steps button {background:#f5f5f6}
+#steps button[aria-current],#layout button[aria-pressed=true] {background:#181818}
+#project #instructions,#results .matched {background:#f1f4fc}
+#exercise #results p {margin:4px 0}
+#results details p,#layout {background:#f6f6f7}
+#project #results .matched {background:#ebf1ff}
+#project #results summary,#resetSearch,#cardLinks button,#observations button {color:#3559a0}
+#project #keyword {flex:1;min-width:135px}
+#project #responseText {background:white;border-color:#ddd}
+#project #sample {padding:12px 0}
+@media(max-width:960px) {
+  #exercise {padding-right:0}
+  #lab {grid-template-columns:1fr;gap:12px;margin:20px 0}
+  #project .workspace {display:flex;flex-direction:column;align-items:stretch;gap:18px}
+  #exercise .panel {padding:14px}
+}
+@media(max-width:480px) {
+  #exercise .practice-head {margin-bottom:18px}
+  #exercise .tabs {gap:18px}
+  #layout button {padding-inline:8px}
+  #exercise #sandbox .controls button {padding:8px}
+}

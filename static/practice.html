@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>动手练习 · RainDesign</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/gallery.css">
+  <link rel="stylesheet" href="/visuals.css">
+  <link rel="stylesheet" href="/navigation.css">
+  <link rel="stylesheet" href="/practice/search.css">
+  <link rel="stylesheet" href="/practice.css">
+  <link rel="stylesheet" href="/practice/enrollment.css">
+  <link rel="stylesheet" href="/practice/visual.css">
+  <link rel="stylesheet" href="/practice/revision.css">
+  <link rel="stylesheet" href="/toolkit.css">
+  <script defer src="/toolkit.js"></script>
+  <script defer src="/navigation.js"></script>
+  <script defer src="/visual-common.js"></script>
+  <script defer src="/lesson-guide.js"></script>
+  <script defer src="/practice/search.js"></script>
+  <script defer src="/practice/enrollment.js"></script>
+  <script defer src="/practice/visual.js"></script>
+  <script defer src="/practice/revision.js"></script>
+  <script defer src="/practice.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#exercise">跳至练习</a>
+  <header>
+    <a class="brand" href="/"><span class="brand-mark"></span>RainDesign</a>
+    <div class="site-navigation"></div>
+    <span class="local">仅本机可见</span>
+  </header>
+  <main id="exercise">
+    <div class="line practice-head">
+      <a href="/learn?path=examples" id="return-lesson">← 实战案例</a>
+      <nav class="tabs" aria-label="动手练习">
+        <a href="/practice" id="assignment-tab">客户指派</a>
+        <a href="/practice?case=search" id="search-tab">收藏搜索</a>
+        <a href="/practice?case=enroll" id="enroll-tab">工作坊报名</a>
+        <a href="/practice?case=visual" id="visual-tab">视觉设计</a>
+        <a href="/practice?case=revision" id="revision-tab">图文改稿</a>
+      </nav>
+    </div>
+    <p role="status" id="practice-status">正在准备模拟数据…</p>
+    <div id="simulation" hidden>
+      __PRACTICE_PANEL__
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,74 @@
+#search-view .heading h1 {margin-right:auto}
+#work-link,.back-projects,.extract {color:#24583d;font-size:13px;white-space:nowrap}
+#work-link:hover,.back-projects:hover,.extract:hover,.ref-title:hover {text-decoration:underline;text-underline-offset:4px}
+.term-bar,.desk-head,.project-filters {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.term-bar,.desk-head {justify-content:space-between}
+.term-bar #terms {flex:1;min-width:0}
+#save-search {min-height:32px;padding:6px 10px}
+.choose:disabled {opacity:1;border:none;color:#4a6456;width:auto}
+.choose:disabled:before {content:'已存入';font-size:12px}
+#jump-notes {display:none}
+#empty-examples h2 {margin-bottom:16px}
+#workspace {max-width:1320px}
+#workspace-title {min-width:0;line-height:1.4}
+#workspace :is(select,input,textarea),#store-form :is(input,select) {border:1px solid #d9dfdb;border-radius:7px;background:white;padding:9px 10px;font-size:14px;min-width:0;max-width:100%}
+#workspace :is(select,input,textarea):focus,#store-form :is(input,select):focus {outline:2px solid #47765b;outline-offset:1px}
+#workspace label,#store-form label {display:grid;gap:7px;font-size:13px;color:#38483f;margin-top:18px}
+#project-filter {flex:1}
+.project-filters {margin:24px 0 16px}
+#project-list {border-top:1px solid var(--line)}
+.project-entry {display:grid;grid-template-columns:78px minmax(0,1fr) 90px 110px auto;align-items:center;gap:18px;padding:20px 12px;border-bottom:1px solid var(--line)}
+.project-entry:hover {background:#f7faf8}
+.project-entry strong,.reference-row strong,.ref-title {display:block;font-size:16px;font-weight:600;margin:3px 0 5px}
+.stage {background:#e4f1e9;color:#24583d;border-radius:5px;font-size:12px;padding:5px 9px;justify-self:start}
+.stage.archived {background:#eee;color:#555}
+.stage.review,#invalid-refs {background:#fff0dc;color:#864414}
+.empty-project {margin:28px 0;padding:32px;background:#f2f6f3;border-radius:12px}
+.empty-project p,#original-task,#invalid-refs,#store-form p {font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+#store-project {width:min(480px,94vw)}
+#store-form p {margin:0;color:#4c5a51}
+#store-form #store-hint,#store-form #store-error {margin-top:14px;font-size:13px}
+#store-form #store-error {color:#913d1d}
+.desk {display:grid;grid-template-columns:minmax(0,1fr) minmax(305px,33%);gap:clamp(20px,3vw,52px);align-items:start;margin-top:21px}
+.desk-head h2 {margin-right:auto}
+#project-editor {background:#f1f6f3;border-radius:12px;padding:20px;position:sticky;top:15px}
+#project-editor textarea {resize:vertical;line-height:1.65}
+#project-editor label>* {width:100%;color:var(--ink)}
+#original-task,#save-hint {color:#57675c}
+#save-hint {margin:14px 0;font-size:12px;line-height:1.7}
+#invalid-refs {padding:9px 13px;border-radius:8px}
+.reference-row {display:flex;gap:16px;padding:18px 0;border-top:1px solid var(--line);align-items:start}
+.reference-row>div {flex:1;min-width:0}
+.reference-row.stale small:first-child,.drop-ref {color:#963b22}
+.drop-ref {font-size:13px;padding:7px 3px;flex:none}
+.removing {background:#f9f6f4}
+.removing>div {opacity:.55;text-decoration:line-through}
+.ref-image {width:34%;border-radius:9px;overflow:hidden;box-shadow:0 0 0 1px #0001,0 4px 12px #17342109}
+.ref-image img {display:block;width:100%;aspect-ratio:1.65;object-fit:cover;object-position:top}
+@media(max-width:1000px) {
+  #jump-notes {display:inline-block;color:#24583d;font-size:13px;margin-left:20px;padding:7px}
+  .desk {grid-template-columns:minmax(0,1fr)}
+  #project-editor {position:static}
+}
+@media(max-width:650px) {
+  #search-view .heading {flex-wrap:wrap}
+  #work-link,#restart {font-size:12px}
+  #tray {max-width:100%;flex-wrap:wrap;justify-content:center}
+  #tray .button {min-height:34px;padding:6px 8px}
+  #tray #clear {padding:4px}
+  .project-entry {grid-template-columns:64px minmax(0,1fr) auto;gap:4px 10px;padding:15px 2px}
+  .project-entry small:nth-child(3) {grid-column:2}
+  .project-entry span:last-child {grid-row:1;grid-column:3;text-align:right}
+  .reference-row {gap:10px;flex-wrap:wrap}
+  .ref-image {width:100%}
+  .desk-head {gap:6px}
+  .desk-head .button {padding-inline:8px}
+  #project-editor {padding:14px}
+  .empty-project {padding:20px}
+  #workspace :is(input,textarea),#store-form input {font-size:16px}
+}
+@media(max-width:370px) {
+  #tray #picked {margin:0}
+  #tray .button {padding-inline:5px;font-size:11px}
+  .desk-head h2 {width:100%}
+}

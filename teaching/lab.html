@@ -1,0 +1,6 @@
+<section id="lab">
+<div><span class="meta">交互练习　/　09 · 13 · 15</span><h2>超时后，应该再点一次吗？</h2><p>试一次明确失败，再试一次超时。观察按钮、提交次数和负责人。此处只模拟客户 A 的一次指派，不发送请求，刷新即重置。</p></div>
+<div class="panel"><div class="row"><label>角色　<select id="role"><option>主管</option><option>只读成员</option></select></label><label>模拟结果　<select id="outcome"><option>成功</option><option>明确失败</option><option selected>超时，已生效</option><option>超时，未生效</option></select></label><button class="light" id="reset">重置</button></div>
+<div class="line"><b>客户 A　·　未处理投诉</b><small id="tries"></small></div><p id="result"></p><p role="status" id="msg"></p>
+<div class="row"><label>选择负责人　<select id="owner"><option>小林</option><option>小周</option></select></label><button id="send" class="dark">确认指派</button><button id="verify" class="light" hidden>核对结果</button></div>
+<small>明确失败后可切换模拟结果再重试。切换角色会重新开始练习。</small></div></section>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 设计指南 · RainDesign</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/gallery.css">
+  <link rel="stylesheet" href="/visuals.css">
+  <link rel="stylesheet" href="/navigation.css">
+  <link rel="stylesheet" href="/learn.css">
+  <link rel="stylesheet" href="/guide.css">
+  <link rel="stylesheet" href="/toolkit.css">
+  <script defer src="/toolkit.js"></script>
+  <script defer src="/lesson-guide.js"></script>
+  <script defer src="/navigation.js"></script>
+  <script defer src="/visual-common.js"></script>
+  <script defer src="/practice/visual.js"></script>
+  <script defer src="/guide.js"></script>
+  <script defer src="/learn.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#course">跳至正文</a>
+  <header>
+    <a class="brand" href="/"><span class="brand-mark"></span>RainDesign</a>
+    <div class="site-navigation"></div>
+    <span class="local">仅本机可见</span>
+  </header>
+  <main id="course">
+    <p role="status" id="loading">正在打开设计指南…</p>
+    <section id="guide" hidden>
+      <div class="line guide-top">
+        <h1>设计师怎么用 AI？</h1>
+        <label class="guide-search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input id="guide-query" type="search" data-boardui="search" autocomplete="off" aria-label="搜索指南、工具和案例" placeholder="搜指南、工具和案例">
+        </label>
+      </div>
+      <div id="guide-topics" role="group" aria-label="按设计任务筛选"></div>
+      <div id="guide-grid"></div>
+      <p id="guide-empty" role="status" hidden>没有找到对应的指南。<button type="button">显示全部</button> 或 <a href="/tasks">去收藏里找参考 ↗</a></p>
+    </section>
+    <section id="intro" hidden>
+      <div>
+        <h1 id="course-title">从一句需求到一个能点的原型</h1>
+        <p>以客户跟进页为例，看看怎么让 AI 帮你理需求、排页面、做原型。可以直接跳到手头这一步。</p>
+        <div class="course-actions">
+          <a class="button primary" id="begin" href="/learn?lesson=1">从需求开始 →</a>
+          <span id="progress"></span>
+        </div>
+      </div>
+    </section>
+    <section id="feature" hidden></section>
+    <section id="overview" hidden>
+      <div class="line"><h2 id="path-title"></h2><a id="related"></a></div>
+      <div id="syllabus"></div>
+    </section>
+    <section id="examples" hidden>
+      <h1>实战案例</h1>
+      <p>五个模拟项目。挑一个亲手试试，看看改动前后有什么差别。</p>
+      <div id="example-actions"></div>
+      <div id="example-list"></div>
+    </section>
+    <article id="lesson" hidden>
+      <div class="line"><a id="back"></a><span class="eyebrow" id="number"></span></div>
+      <h1 id="lesson-title"></h1>
+      <p id="brief"></p>
+      <section id="walkthrough" aria-label="设计示例"></section>
+      <div id="composer" hidden>
+        <div class="line"><h2>换成你的需求试试</h2><button id="clear-example" type="button">清空示例</button></div>
+        <div class="composer-fields">
+          <label>谁来用<input id="who" maxlength="100" value="想参加工作坊的学员"></label>
+          <label>要做什么<input id="goal" maxlength="180" value="选场次，确认自己是否报上名"></label>
+          <label>想让 AI 给你什么<textarea id="deliverable" rows="2" maxlength="180">一份手机报名页的文字草图</textarea></label>
+          <label>特别要注意什么（选填）<textarea id="limit" rows="2" maxlength="240">满员时可以申请候补。提交超时后先查结果，避免重复报名</textarea></label>
+        </div>
+      </div>
+      <section class="prompt-block">
+        <div class="line"><h2>可以这样问 AI</h2><button id="copy" class="button secondary" aria-live="polite">复制提示词</button></div>
+        <p id="prompt"></p>
+        <textarea readonly hidden id="manual" aria-label="选中文字后复制"></textarea>
+      </section>
+      <details id="case"><summary>查看一起复制的示例背景</summary><p id="scenario"></p></details>
+      <details id="answer"><summary>展开看完整示例</summary><p id="example"></p></details>
+      <h2>怎么看结果好不好？</h2><p id="check"></p>
+      <details id="more"><summary>工具和做法</summary>
+        <dl><dt>可以用</dt><dd id="lesson-tools"></dd><dt>得到什么</dt><dd id="output"></dd></dl>
+        <p id="method"></p>
+      </details>
+      <section id="practice">
+        <h2>接着试试</h2>
+        <p id="focus"></p>
+        <div class="practice-actions"></div>
+      </section>
+      <div class="completion">
+        <label><input type="checkbox" id="completed">标记为已完成</label>
+        <small id="progress-hint" role="status">进度仅保存在当前浏览器</small>
+      </div>
+      <div class="line lesson-nav"><a id="previous">← 上一篇</a><a class="button primary" id="next"></a></div>
+    </article>
+    <div id="course-files" hidden>
+      <a href="/student.zip" download="AI设计实训-学员包.zip" title="含离线练习、手册、课程 JSON 和示例 Skill">下载离线学员包 ↓</a>
+      <a href="/api/lessons" download="RainDesign-lessons.json" title="仅含教学内容，不含私人收藏">下载给 AI 的资料 JSON ↓</a>
+    </div>
+  </main>
+</body>
+</html>

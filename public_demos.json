@@ -1,0 +1,16 @@
+{
+  "shadcn-dashboard": "https://ui.shadcn.com/examples/dashboard",
+  "shadcn-tasks": "https://ui.shadcn.com/examples/tasks",
+  "shadcn-playground": "https://ui.shadcn.com/examples/playground",
+  "mobile-form": "https://mobile.ant.design/zh/components/form/",
+  "mobile-list": "https://mobile.ant.design/zh/components/list/",
+  "mobile-tab": "https://mobile.ant.design/zh/components/tab-bar/",
+  "mobile-button": "https://mobile.ant.design/zh/components/button/",
+  "shadcn-area": "https://ui.shadcn.com/charts/area",
+  "shadcn-bar": "https://ui.shadcn.com/charts/bar",
+  "shadcn-pie": "https://ui.shadcn.com/charts/pie",
+  "mobile-search": "https://mobile.ant.design/zh/components/search-bar/",
+  "mobile-steps": "https://mobile.ant.design/zh/components/steps/",
+  "mobile-empty": "https://mobile.ant.design/zh/components/empty/",
+  "mobile-result": "https://mobile.ant.design/zh/components/result/"
+}

@@ -1,0 +1,97 @@
+import assert from 'node:assert/strict';
+
+export async function testPrompts({evaluate,until,send,resize,origin}) {
+  assert.equal(await evaluate("document.querySelector('#nav-prompts').hidden"), false);
+  const description = '设计 [首页] <b>示例</b>\n\n保留原始换行。[首页] [配色] [风格]';
+  await evaluate(`(async()=>{
+    const canvas=document.createElement('canvas');
+    canvas.width=720;
+    canvas.height=440;
+    const jpeg=canvas.toDataURL('image/jpeg').split(',')[1];
+    for(const title of ['A','B','C']) {
+      const url='https://example.org/'+title;
+      await api('/api/resources',{method:'POST',body:{title,url,description:title+${JSON.stringify(description)},tags:['AI 提示词']}});
+      if(title!=='C') await api('/api/covers',{method:'POST',body:{url,jpeg,previous:null}});
+    }
+  })()`);
+  await send('Page.navigate',{url:origin+'/prompts'});
+  await until("document.querySelectorAll('#feed a').length===2");
+  const legacyId=await evaluate("new URL(document.querySelector('#feed a').href).searchParams.get('id')");
+  await evaluate("document.querySelector('#feed a').click()");
+  await until("document.querySelectorAll('main nav button').length===2 && document.querySelector('#preview').naturalWidth===720");
+  assert.equal(await evaluate("document.querySelector('.site-primary [aria-current]').dataset.section"),'resources');
+  assert.equal(await evaluate("document.querySelector('#prompt mark').textContent"),'[首页]');
+  assert.equal(await evaluate("document.querySelector('#prompt b')"),null);
+  await evaluate("document.querySelector('#next').click()");
+  assert.equal(await evaluate("document.querySelector('h2').textContent"),'B');
+  assert.equal(await evaluate("document.querySelector('article a')"),null);
+  await evaluate("window.beforeReload=true");
+  await send('Page.reload');
+  await until("!window.beforeReload && document.querySelector('h2')?.textContent==='B'");
+  const click=selector=>evaluate('document.querySelector('+JSON.stringify(selector)+').click()');
+  const type=(selector,value)=>evaluate("(()=>{const field=document.querySelector("+JSON.stringify(selector)+");field.focus();field.value="+JSON.stringify(value)+";field.dispatchEvent(new Event('input',{bubbles:true}))})()");
+  await evaluate("Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.copied=text},write:async ([item])=>{window.imageBlob=await item.getType('image/png')}}})");
+  await click('#copy');
+  assert.equal(await evaluate("window.copied"),'B'+description);
+  await click('#copy-image');
+  await until("window.imageBlob?.type==='image/png'");
+  assert.equal(await evaluate("createImageBitmap(imageBlob).then(image=>[image.width,image.height].join())"),'720,440');
+  assert.equal(await evaluate("document.querySelectorAll('.editor-fields input').length"),3);
+  await click('#prompt mark:last-child');
+  assert.equal(await evaluate("document.activeElement.name"),'[风格]');
+  await type('.editor-fields input','<img> $&');
+  await send('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowLeft',code:'ArrowLeft'});
+  assert.equal(await evaluate("document.querySelector('h2').textContent"),'B');
+  await click('#copy');
+  assert.equal(await evaluate("copied"),'B'+description.replaceAll('[首页]',()=>'<img> $&'));
+  assert.equal(await evaluate("document.querySelector('#prompt img')"),null);
+  await click('#edit-prompt');
+  await type('.prompt-editor textarea','自定义全文\n第二行');
+  await click('#copy');
+  assert.equal(await evaluate("copied"),'自定义全文\n第二行');
+  await click('#prev');
+  assert.equal(await evaluate("document.querySelector('.editor-fields input').value"),'');
+  await click('#next');
+  assert.equal(await evaluate("document.querySelector('.prompt-editor textarea').value"),'自定义全文\n第二行');
+  await click('#reset-prompt');
+  await until("document.querySelector('.prompt-editor textarea').hidden");
+  await click('#copy');
+  assert.equal(await evaluate("copied"),'B'+description);
+  await evaluate("document.querySelector('#enlarge').click()");
+  await until("document.querySelector('dialog').open");
+  await send('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowLeft',code:'ArrowLeft'});
+  assert.equal(await evaluate("document.querySelector('dialog img').alt"),'A效果示例');
+  await evaluate("document.querySelector('#close').click()");
+  for (const width of [320,390,768,1024,1440]) {
+    await resize(width);
+    assert.equal(await evaluate("document.documentElement.scrollWidth>innerWidth"),false);
+  }
+  await send('Page.navigate',{url:origin+'/gallery?kind=manual'});
+  await until("document.querySelector('.visual-card')");
+  await click('.visual-card');
+  assert.ok(await evaluate("form.hidden && !$('#reuse').hidden && $('#url').hidden && !$('#url').hasAttribute('href')"));
+  await type('.editor-fields input','训练营主页');
+  await click('#next');
+  assert.equal(await evaluate("$('.editor-fields input').value"),'');
+  await click('#prev');
+  assert.ok(await evaluate("!dirty && $('#prompt').textContent.includes('训练营主页') && $('#save-image').href===$('#shot').src"));
+  await click('#annotate');
+  assert.ok(await evaluate("!form.hidden && $('#reuse').hidden"));
+  await click('#annotate');
+  assert.equal(await evaluate("$('.editor-fields input').value"),'训练营主页');
+  await evaluate("window.beforeReload=true");
+  await send('Page.reload');
+  await until("!window.beforeReload && document.querySelector('.visual-card')");
+  await click('.visual-card');
+  assert.equal(await evaluate("$('.editor-fields input').value"),'');
+  await send('Page.navigate',{url:origin+'/#'+legacyId});
+  await until("document.querySelector('#story[open] #variables input')");
+  assert.equal(await evaluate("select('#text').textContent"),'A'+description);
+  await click('#close');
+  await click('#local-scope');
+  assert.equal(await evaluate("select('#local-scope').checked"),false);
+  await evaluate("location.hash="+JSON.stringify(legacyId));
+  await until("document.querySelector('#story[open] #variables input')");
+  assert.equal(await evaluate("select('#text').textContent"),'A'+description);
+  console.log('Prompt templates, clipboard payloads, image pairing, temporary drafts, keyboard, gallery and legacy links passed');
+}

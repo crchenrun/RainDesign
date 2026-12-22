@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>设计专题 · RainDesign</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/gallery.css">
+  <link rel="stylesheet" href="/visuals.css">
+  <link rel="stylesheet" href="/studies.css">
+  <link rel="stylesheet" href="/study-editor.css">
+  <link rel="stylesheet" href="/navigation.css">
+  <script defer src="/navigation.js"></script>
+  <script defer src="/visual-common.js"></script>
+  <script defer src="/study-editor.js"></script>
+  <script defer src="/studies.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#steps">跳至设计步骤</a>
+  <header>
+    <a class="brand" href="/"><span class="brand-mark">R</span>RainDesign</a>
+    <div class="site-navigation"><a href="/?collection=library">全部资源</a></div>
+    <span class="local">仅本机可见</span>
+  </header>
+  <main>
+    <div class="heading">
+      <h1>设计专题<span class="title-spark">.</span> <em>Design Studies</em></h1>
+      <div id="study-tools" hidden>
+        <select id="mine" aria-label="我的专题"></select>
+        <button class="button secondary" id="edit-study" hidden>编辑专题</button>
+        <button class="button secondary" id="copy-study">复制为我的专题</button>
+        <button class="button primary" id="new-study">＋ 新建专题</button>
+      </div>
+    </div>
+    <p class="purpose">按用户操作顺序编排参考图，逐步说明设计取舍和需要验证的问题。<a href="/cases">查看设计案例 →</a></p>
+    <div id="switcher" role="group" aria-label="内置专题"></div>
+    <div class="error-panel" id="error" role="alert" hidden></div>
+    <section id="study" hidden>
+      <div class="lesson">
+        <div class="brief">
+          <p class="eyebrow" id="serial"></p>
+          <h2 id="subtitle"></h2>
+          <p id="study-goal" hidden></p>
+          <div id="steps" role="group" aria-label="切换设计步骤" tabindex="-1"></div>
+          <div aria-live="polite">
+            <h3 id="question"></h3>
+            <p id="advice"></p>
+          </div>
+          <a id="browse" href="/gallery">浏览相关画廊 ↗</a>
+        </div>
+        <div id="stage">
+          <span class="stamp">原创示例 · 模拟数据</span>
+          <div id="mock"></div>
+        </div>
+      </div>
+      <div class="ref-head">
+        <h2>本步参考 <small id="count"></small></h2>
+        <button id="select-all" class="text-button"></button>
+        <button id="prepare" class="button primary"></button>
+      </div>
+      <div id="examples"></div>
+      <p id="check"></p>
+      <div id="saved" role="status" hidden></div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <div class="dialog-header">
+      <h2 id="editor-title">新建专题</h2>
+      <span id="dirty" role="status"></span>
+      <button class="close-button" id="leave-editor" aria-label="关闭编辑器">×</button>
+    </div>
+    <div id="workspace">
+      <div id="outline">
+        <button id="overview">专题信息</button>
+        <p>设计步骤</p>
+        <div id="sequence"></div>
+        <button id="add-step">＋ 添加步骤</button>
+      </div>
+      <div id="sheet"></div>
+    </div>
+    <div class="error-panel" role="alert" id="editor-error" hidden></div>
+    <div class="dialog-footer">
+      <button id="remove-study" hidden>删除专题</button>
+      <button id="save-copy" hidden>另存副本</button>
+      <button id="preview-study" class="button secondary">预览</button>
+      <button id="save-study" class="button primary">保存专题</button>
+    </div>
+  </dialog>
+  <dialog id="picker" aria-labelledby="picker-title">
+    <div class="dialog-header"><h2 id="picker-title">从灵感画廊选图</h2><button class="close-button" id="cancel-pick" aria-label="取消选图">×</button></div>
+    <div class="pick-search">
+      <input type="search" aria-label="搜索参考图" placeholder="搜索名称、页面、颜色或场景" id="image-query">
+      <select id="image-direction" aria-label="筛选参考方向"></select>
+    </div>
+    <div id="pick-list"></div>
+    <div class="dialog-footer"><p id="pick-status" role="status"></p><button id="apply-pick" class="button primary" disabled>添加到本步</button></div>
+  </dialog>
+  <dialog id="detail" aria-labelledby="image-title">
+    <div class="dialog-header"><h2 id="image-title"></h2><button class="close-button" aria-label="关闭" id="dismiss">×</button></div>
+    <div class="dialog-content">
+      <img id="original" alt="">
+      <p id="observation"></p>
+      <p id="interpret"></p>
+      <button class="button secondary" id="toggle"></button>
+    </div>
+  </dialog>
+  <dialog id="review" aria-labelledby="review-title">
+    <form id="create">
+      <div class="dialog-header"><h2 id="review-title">加入项目灵感板</h2><button id="cancel" class="close-button" type="button" aria-label="关闭">×</button></div>
+      <div class="dialog-content">
+        <label class="field">目标项目<select id="destination"></select></label>
+        <div id="project-fields">
+          <label class="field">项目名<input id="project-name" maxlength="80" required></label>
+          <label class="field">项目目标<textarea id="goal" maxlength="1000" rows="2"></textarea></label>
+          <label class="field">待验证问题<textarea id="questions" maxlength="5000" rows="2"></textarea></label>
+        </div>
+        <div id="chosen"></div>
+        <div id="warning" class="error-panel" role="alert" hidden></div>
+      </div>
+      <div class="dialog-footer"><p id="summary" role="status"></p><button class="button primary" id="confirm">确认加入</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

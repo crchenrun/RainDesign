@@ -1,0 +1,143 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import {join} from 'node:path';
+import {setTimeout as wait} from 'node:timers/promises';
+
+export async function testKnowledge({evaluate,until,send,resize,origin,directory}) {
+  let count=0;
+  const check=async expression=>{
+    if (!await evaluate(expression)) throw Error(expression);
+    count++;
+  };
+  const click=selector=>evaluate('document.querySelector('+JSON.stringify(selector)+').click()');
+  const open=async path=>{
+    await send('Page.navigate',{url:origin+path});
+    await until("document.readyState==='complete' && location.pathname==="+JSON.stringify(path.split('?')[0]));
+  };
+  const ready=()=>until("document.querySelector('#cards')?.getAttribute('aria-busy')==='false'");
+  const detail=()=>until("document.querySelector('#sheet')?.open && !document.querySelector('#details')?.hidden && !document.querySelector('#editor')?.inert");
+  const edit=()=>until("document.querySelector('#sheet')?.open && !document.querySelector('#save')?.hidden && document.querySelector('#enlarge img')?.naturalWidth>0");
+  async function capture(name) {
+    if (process.env.RD_CAPTURE!=='1') return;
+    await wait(350);
+    const {data}=await send('Page.captureScreenshot',{format:'jpeg',quality:90});
+    await writeFile('artifacts/v115-'+name+'.jpg',Buffer.from(data,'base64'),{mode:0o600});
+  }
+  async function fit() {
+    await check("document.documentElement.scrollWidth<=innerWidth && (!sheet.open || sheet.scrollWidth<=sheet.clientWidth)");
+  }
+  await check("location.origin==='http://127.0.0.1:8494' && !$('#nav-knowledge').hidden");
+  await click('#nav-knowledge');
+  await ready();
+  await check("examples.length===3 && !cards.length && !$('#examples').hidden");
+  await capture('start');
+  await resize(375);
+  await fit();
+  await capture('small-wall');
+  await resize(1440);
+  await click('[data-sample="0"]');
+  await edit();
+  await check("field('mistakes').value.includes('强调色') && options.length===6");
+  await check("$('#thumbs').children.length===6 && $('#thumbs button').getAttribute('aria-pressed')==='true'");
+  await capture('editor');
+  for (const width of [320,375,768,1440]) {
+    await resize(width);
+    await fit();
+    if (width===375) await capture('mobile');
+  }
+  await click('#enlarge');
+  await check("$('#zoom').open");
+  await click('#zoom button');
+  await evaluate("field('tags').value='后台，退款';field('tags').dispatchEvent(new Event('input',{bubbles:true}))");
+  await click('#save');
+  await detail();
+  await check("current.state==='candidate' && current.tags.length===2 && $('#examples').hidden");
+  await check("request('/api/knowledge').then(result=>result.total===0)");
+  await click('#approve');
+  await detail();
+  await check("current.state==='confirmed'");
+  await capture('detail');
+  await click('#close');
+  await click('#export');
+  await until("document.querySelector('#preview').open");
+  await check("JSON.parse($('#preview pre').textContent).cards[0].reference.step===1 && !$('#download').hidden");
+  await send('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:directory});
+  await click('#download');
+  let downloaded;
+  for (let step=0;step<60 && !downloaded;step++) {
+    await wait(50);
+    downloaded=await readFile(join(directory,'raindesign-knowledge.json'),'utf8').catch(()=>null);
+  }
+  if (!downloaded || downloaded!==await evaluate("$('#preview pre').textContent")) throw Error('JSON preview mismatch');
+  count++;
+  const href=await evaluate("JSON.parse($('#preview pre').textContent).cards[0].href");
+  await open(href);
+  await detail();
+  await check("current.state==='confirmed' && current.title.includes('异常指标')");
+  await click('#approve');
+  await detail();
+  await check("current.state==='candidate'");
+  await click('#edit');
+  await edit();
+  await evaluate("field('title').value='<em>指标</em>';$('#reference').value=options[2].stamp;$('#reference').dispatchEvent(new Event('change'))");
+  await click('#save');
+  await detail();
+  await check("!$('#sheet-title em') && current.evidence.step===2 && current.title.includes('<em>')");
+  await click('#close');
+  await click('#add');
+  await edit();
+  await click('#thumbs button:nth-child(5)');
+  await check("evidence.step===3 && field('title').value==='批量处理'");
+  await evaluate("$('#source').value='gallery';$('#source').dispatchEvent(new Event('change'))");
+  await until("document.querySelector('#enlarge img')?.naturalWidth>0 && evidence.source.startsWith('gallery:')");
+  await check("options.length>10 && !field('principle').value && $('#thumbs').scrollWidth>$('#thumbs').clientWidth");
+  await click('#thumbs button:last-child');
+  await check("evidence.stamp===options.at(-1).stamp && $('#thumbs').scrollLeft>0");
+  await evaluate("$('#source').value='builtin:assistant';$('#source').dispatchEvent(new Event('change'))");
+  await until("document.querySelector('#enlarge img')?.naturalWidth>0 && evidence.source==='builtin:assistant'");
+  await check("field('scene').value==='AI 对话' && field('principle').value.includes('例子')");
+  await click('#save');
+  await detail();
+  await click('#close');
+  await evaluate("$('#add').focus()");
+  await send('Input.dispatchKeyEvent',{type:'keyDown',key:'/',code:'Slash'});
+  await check("document.activeElement===$('#query')");
+  await send('Input.insertText',{text:'退款 指标'});
+  await until("document.querySelectorAll('[data-card]').length===1");
+  await check("cards[0].tags.includes('退款')");
+  await click('[data-state="confirmed"]');
+  await ready();
+  await check("!$('#empty').hidden");
+  await click('#clear');
+  await ready();
+  await check("cards.length===2");
+  await evaluate("$('#tag').value='退款';$('#tag').dispatchEvent(new Event('change',{bubbles:true}))");
+  await ready();
+  await check("cards.length===1 && cards[0].tags.includes('退款')");
+  await click('#reset');
+  await ready();
+  await click('[data-card="0"]');
+  await click('#remove');
+  await until("document.querySelectorAll('[data-card]').length===1 && !sheet.open");
+  await check("cards[0].tags.includes('后台')");
+  await open('/cases');
+  await ready();
+  await click('[data-card="2"]');
+  await click('#extract');
+  await edit();
+  await check("evidence.source==='builtin:membership' && field('scene').value==='会员权益'");
+  await click('#close');
+  await open('/gallery');
+  await until("document.querySelector('.visual-card')");
+  await click('.visual-card');
+  const link=await evaluate("$('#extract').getAttribute('href')");
+  await check("$('#extract').target==='_blank' && $('#extract').href.includes(encodeURIComponent(current.image_key))");
+  await open(link);
+  await edit();
+  await check("evidence.source.startsWith('gallery:') && !field('principle').value");
+  const original=await evaluate("evidence.href");
+  await open(original);
+  await until("document.querySelector('#viewer')?.open");
+  await check("current.image_key==="+JSON.stringify(new URL(origin+original).searchParams.get('image')));
+  await check("performance.getEntriesByType('resource').every(entry=>new URL(entry.name).origin===location.origin)");
+  console.log('knowledge',count);
+}
